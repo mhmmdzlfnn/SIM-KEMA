@@ -53,7 +53,7 @@ assets/js/
 tests/api.test.js   tes aturan bisnis lapisan data
 ```
 
-Tema: satu aksen marun (`--maroon` di `assets/css/tokens.css`), netral dingin, huruf Plus Jakarta Sans. Mengganti warna/ukuran cukup di `tokens.css`.
+Tema: satu aksen marun (`--maroon` di `assets/css/tokens.css`), netral dingin, huruf Schibsted Grotesk. Mengganti warna/ukuran cukup di `tokens.css`.
 
 ## Serah-terima backend
 

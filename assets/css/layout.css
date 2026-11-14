@@ -61,7 +61,7 @@
 .absen-facts > div { padding: var(--s4); }
 .absen-facts > div + div { border-left: 1px solid var(--line); }
 .absen-facts .k { font-size: 13px; color: var(--muted); font-weight: 500; }
-.absen-facts .v { margin-top: 4px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.absen-facts .v { margin-top: 4px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
 .absen-note { margin-bottom: var(--s4); padding: 12px var(--s4); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font-size: 14.5px; }
 .absen-note.is-ok { background: var(--maroon-tint); color: var(--maroon); font-weight: 600; }
 .absen-note.is-warn { background: var(--warn-tint); color: var(--warn); }
@@ -71,7 +71,7 @@
 .history { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
 .hist-item { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: var(--s4); align-items: center; padding: var(--s4) var(--s5); border-bottom: 1px solid var(--line); }
 .hist-item:last-child { border-bottom: 0; }
-.hist-date { font-weight: 600; font-variant-numeric: tabular-nums; }
+.hist-date { font-weight: 600; }
 .hist-name { font-weight: 600; }
 .hist-meta { font-size: 13.5px; color: var(--muted); }
 .group-title { margin: var(--s6) 0 var(--s3); font-size: 14px; font-weight: 700; color: var(--muted); }
@@ -82,7 +82,7 @@
 .event { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--s5); align-items: center; padding: var(--s4) var(--s5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
 .event.is-live { border-color: var(--maroon); }
 .event-date { text-align: center; line-height: 1.1; }
-.event-date .d { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.event-date .d { display: block; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
 .event-date .m { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .event-body h3 { font-size: 16.5px; }
 .event-body .meta { margin-top: 4px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px var(--s3); align-items: center; }

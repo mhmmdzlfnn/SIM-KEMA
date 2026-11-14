@@ -58,7 +58,7 @@
 .stat { padding: var(--s5); border-left: 1px solid var(--line); min-width: 0; }
 .stat:first-child { border-left: 0; }
 .stat .label { font-size: 13.5px; color: var(--muted); font-weight: 500; }
-.stat .value { margin-top: 6px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat .value { margin-top: 6px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
 .stat .note { margin-top: 4px; font-size: 13px; color: var(--muted); }
 
 /* ---------- Tabel ---------- */
