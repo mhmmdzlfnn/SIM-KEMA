@@ -35,7 +35,7 @@
   padding: var(--s7); background: var(--maroon); color: #fff;
 }
 .login-brand .mark { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-.login-brand h1 { font-size: 36px; line-height: 1.15; max-width: 16ch; font-weight: 800; }
+.login-brand h1 { font-size: 36px; line-height: 1.15; max-width: 16ch; font-weight: 800; text-wrap: balance; }
 .login-brand .org { margin-top: var(--s4); max-width: 38ch; color: rgba(255, 255, 255, 0.82); font-size: 15.5px; }
 .login-brand .small { font-size: 13px; color: rgba(255, 255, 255, 0.7); }
 .login-form-side { display: flex; align-items: center; justify-content: center; padding: var(--s7) var(--s5); background: var(--surface); }
@@ -95,6 +95,7 @@
   .main { padding: var(--s5) var(--s4) calc(var(--tabbar-h) + var(--s7)); }
   h1 { font-size: 24px; }
   .split { grid-template-columns: minmax(0, 1fr); }
+  .stats--3 { grid-template-columns: 1fr 1fr; }
   .stats--3 .stat:nth-child(3) { grid-column: 1 / -1; }
 
   .topbar {
