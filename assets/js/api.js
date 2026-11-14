@@ -27,6 +27,7 @@
 })(typeof self !== 'undefined' ? self : this, function (mockData) {
   const DB_KEY = 'simkema.db';
   const SESSION_KEY = 'simkema.session';
+  const DB_VERSION = 2; // naikkan bila bentuk data berubah; data tiruan lama di browser dibuat ulang otomatis
   const PER_PAGE = 20;
   const USERNAME_RE = /^[a-z0-9._-]{3,30}$/;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -62,10 +63,11 @@
           const valid = old && Array.isArray(old.users) && Array.isArray(old.kegiatan) && Array.isArray(old.kehadiran) && old.seq;
           // Mode demo: jadwal contoh relatif terhadap "hari ini", jadi data dari hari lain dibuat ulang agar selalu ada kegiatan berlangsung.
           const basi = seedMode === 'demo' && old && old.demo_day && old.demo_day !== mockData.hariIni(now());
-          if (valid && !basi) return old;
+          if (valid && old.v === DB_VERSION && !basi) return old;
         } catch (e) { /* data rusak: seed ulang */ }
       }
       const db = mockData.seedData(now(), { minimal: seedMode === 'minimal' });
+      db.v = DB_VERSION;
       storage.setItem(DB_KEY, JSON.stringify(db));
       return db;
     }
@@ -172,7 +174,7 @@
         const db = load();
         const id = String(identifier || '').trim();
         const key = id.toLowerCase(); // login = username atau email (tak peka huruf besar); NIM bukan untuk login
-        const u = db.users.find((x) => x.username.toLowerCase() === key || x.email.toLowerCase() === key);
+        const u = db.users.find((x) => String(x.username || '').toLowerCase() === key || String(x.email || '').toLowerCase() === key);
         if (!u || u.password !== String(password || '')) fail(401, 'kredensial_salah', 'Nama pengguna/email atau kata sandi salah.');
         storage.setItem(SESSION_KEY, JSON.stringify({ id_user: u.id_user }));
         return publicUser(u);

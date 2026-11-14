@@ -350,3 +350,32 @@ test('resetDemo mengembalikan data contoh tanpa mengeluarkan pengguna', async ()
   assert.equal((await api.me()).nim, '2110001', 'tetap masuk');
   assert.ok((await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung').every((k) => !k.sudah_absen), 'bisa diabsen lagi');
 });
+
+// ---- Data lama di browser (skema sebelum kolom username) tidak boleh membuat login error ----
+test('data lama tanpa username di storage dibuat ulang otomatis, login tidak error', async () => {
+  const t = { v: new Date(2026, 10, 14, 10, 0, 0) };
+  const storage = mem();
+  const lama = {
+    users: [
+      { id_user: 1, nama_lengkap: 'Pengurus', nim: null, email: 'admin@simkema.local', password: 'admin123', role: 'admin' },
+      { id_user: 2, nama_lengkap: 'Rafi', nim: '2110001', email: 'rafi@x.id', password: 'anggota123', role: 'anggota' },
+    ],
+    kegiatan: [], kehadiran: [], seq: { user: 2, kegiatan: 0, kehadiran: 0 }, demo_day: '2026-11-14',
+  };
+  storage.setItem('simkema.db', JSON.stringify(lama));
+  const api = createApi({ storage, now: () => t.v, seed: 'demo' });
+  const u = await api.login('rafi', 'anggota123');
+  assert.equal(u.username, 'rafi');
+});
+
+test('login tidak error walau ada akun tanpa username di data', async () => {
+  const t = { v: new Date(2026, 10, 14, 10, 0, 0) };
+  const storage = mem();
+  const api0 = createApi({ storage, now: () => t.v, seed: 'minimal' });
+  await api0.login('rafi', 'anggota123');
+  const db = JSON.parse(storage.getItem('simkema.db'));
+  delete db.users[1].username;
+  storage.setItem('simkema.db', JSON.stringify(db));
+  const api = createApi({ storage, now: () => t.v, seed: 'minimal' });
+  await assert.rejects(api.login('rafi', 'anggota123'), (e) => e.code === 'kredensial_salah', 'ditolak dengan galat biasa, bukan TypeError');
+});
