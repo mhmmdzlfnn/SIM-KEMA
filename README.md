@@ -61,7 +61,7 @@ Tema: satu aksen marun (`--maroon` di `assets/css/tokens.css`), netral dingin, h
 
 Untuk teman yang membuat backend (stack bebas):
 
-1. **Ikuti kontrak** di `../catatan/api-contract.md`: endpoint, bentuk JSON, kode kesalahan, aturan bisnis wajib, dan daftar keamanan yang harus ada di server. `tests/api.test.js` menunjukkan perilaku yang diharapkan.
+1. **Ikuti kontrak API** (file `api-contract.md`, minta ke pemilik proyek; tidak ada di repo ini): endpoint, bentuk JSON, kode kesalahan, aturan bisnis wajib, dan daftar keamanan yang harus ada di server. `tests/api.test.js` menunjukkan perilaku yang diharapkan.
 2. **Ganti isi `assets/js/api.js`** dengan implementasi `fetch` ke `/api/...`. Syaratnya: mengekspos metode yang sama di `SimKema.api` dan menolak promise dengan `new SimKema.ApiError(status, code, message, fields)` dari badan galat JSON (`{error:{code,message,fields}}`). Halaman tidak perlu diubah.
 3. **Hapus** `assets/js/mock-data.js`, tag `<script>`-nya di tiap halaman, tombol "Reset data demo" (`shell.js`, otomatis hilang bila `resetDemo` tidak ada), dan blok "Akun demo" di `index.html`.
 4. **Sesi** lewat cookie `httpOnly` dari server (tiruan memakai kunci `simkema.session`). Tambahkan token CSRF di `fetch` untuk metode non-GET sesuai pilihan backend.

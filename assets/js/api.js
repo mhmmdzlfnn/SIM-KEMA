@@ -3,7 +3,7 @@
  *
  * SEKARANG: implementasi TIRUAN di localStorage (menegakkan aturan bisnis yang sama dengan backend).
  * NANTI: ganti isi file ini dengan implementasi fetch ke backend. Nama metode, bentuk hasil, dan
- * ApiError harus sama — lihat catatan/api-contract.md. Halaman tidak perlu diubah.
+ * ApiError harus sama — lihat file kontrak API (api-contract.md) yang diberikan pemilik proyek. Halaman tidak perlu diubah.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
