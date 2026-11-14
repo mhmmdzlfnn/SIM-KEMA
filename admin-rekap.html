@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rekapitulasi · SIM-KEMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body hidden>
+  <div class="app">
+    <aside class="sidebar" id="shell-nav"></aside>
+    <main class="main" id="main">
+      <div class="page-head">
+        <div>
+          <h1>Rekapitulasi Kehadiran</h1>
+          <p>Siapa saja yang hadir pada tiap kegiatan.</p>
+        </div>
+        <button class="btn btn-ghost" type="button" id="btn-csv" hidden>Unduh CSV</button>
+      </div>
+      <div id="pilih-wrap"></div>
+      <div id="hasil"></div>
+    </main>
+  </div>
+  <noscript><style>body[hidden]{display:block!important}</style><p style="padding:16px">Halaman ini membutuhkan JavaScript.</p></noscript>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/session.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/pages/admin-rekap.js"></script>
+</body>
+</html>
