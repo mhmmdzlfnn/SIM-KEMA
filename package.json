@@ -1,0 +1,9 @@
+{
+  "name": "sim-kema-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SIM-KEMA — frontend statis dengan data tiruan",
+  "scripts": {
+    "test": "node --test"
+  }
+}
