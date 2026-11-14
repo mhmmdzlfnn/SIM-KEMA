@@ -26,8 +26,8 @@
     const minimal = !!(opts && opts.minimal);
     const created = stamp(now);
     const users = [
-      { id_user: 1, nama_lengkap: 'Pengurus SIM-KEMA', nim: null, email: 'admin@simkema.local', password: 'admin123', role: 'admin', created_at: created, updated_at: created },
-      { id_user: 2, nama_lengkap: 'Rafi Pratama', nim: '2110001', email: 'rafi.pratama@student.telkomuniversity.ac.id', password: 'anggota123', role: 'anggota', created_at: created, updated_at: created },
+      { id_user: 1, nama_lengkap: 'Pengurus SIM-KEMA', nim: null, username: 'admin', email: 'admin@simkema.local', password: 'admin123', role: 'admin', created_at: created, updated_at: created },
+      { id_user: 2, nama_lengkap: 'Rafi Pratama', nim: '2110001', username: 'rafi', email: 'rafi.pratama@student.telkomuniversity.ac.id', password: 'anggota123', role: 'anggota', created_at: created, updated_at: created },
     ];
     const db = { users, kegiatan: [], kehadiran: [], seq: { user: 2, kegiatan: 0, kehadiran: 0 }, demo_day: dateStr(now) };
     if (minimal) return db;
@@ -36,7 +36,7 @@
       const id = 3 + i;
       const slug = nama.toLowerCase().split(' ').slice(0, 2).join('.');
       users.push({
-        id_user: id, nama_lengkap: nama, nim: `21100${pad(i + 2)}`, email: `${slug}@student.telkomuniversity.ac.id`,
+        id_user: id, nama_lengkap: nama, nim: `21100${pad(i + 2)}`, username: slug, email: `${slug}@student.telkomuniversity.ac.id`,
         password: 'anggota123', role: 'anggota', created_at: created, updated_at: created,
       });
     });

@@ -23,8 +23,8 @@ npm test
 
 | Peran | Masuk dengan | Kata sandi |
 |---|---|---|
-| Pengurus (admin) | `admin@simkema.local` | `admin123` |
-| Anggota | NIM `2110001` (atau emailnya) | `anggota123` |
+| Pengurus (admin) | `admin@simkema.local` (atau nama pengguna `admin`) | `admin123` |
+| Anggota | nama pengguna `rafi` (atau emailnya) | `anggota123` |
 
 Tombol "Isi akun pengurus/anggota" di halaman login mengisi otomatis.
 

@@ -28,6 +28,7 @@
   const DB_KEY = 'simkema.db';
   const SESSION_KEY = 'simkema.session';
   const PER_PAGE = 20;
+  const USERNAME_RE = /^[a-z0-9._-]{3,30}$/;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -70,7 +71,7 @@
     }
     const save = (db) => storage.setItem(DB_KEY, JSON.stringify(db));
 
-    const publicUser = (u) => ({ id_user: u.id_user, nama_lengkap: u.nama_lengkap, nim: u.nim, email: u.email, role: u.role, created_at: u.created_at, updated_at: u.updated_at });
+    const publicUser = (u) => ({ id_user: u.id_user, nama_lengkap: u.nama_lengkap, nim: u.nim, username: u.username, email: u.email, role: u.role, created_at: u.created_at, updated_at: u.updated_at });
 
     function currentUser(db) {
       const raw = storage.getItem(SESSION_KEY);
@@ -133,16 +134,19 @@
       const f = {};
       const nama = String(input.nama_lengkap || '').trim();
       const nim = String(input.nim || '').trim();
+      const username = String(input.username || '').trim().toLowerCase();
       const email = String(input.email || '').trim();
       const pw = String(input.password || '');
       if (!nama) f.nama_lengkap = 'Nama lengkap wajib diisi.';
       if (!nim) f.nim = 'NIM wajib diisi.';
       else if (db.users.some((u) => u.id_user !== selfId && u.nim && u.nim === nim)) f.nim = 'NIM sudah terdaftar.';
+      if (!USERNAME_RE.test(username)) f.username = 'Nama pengguna 3–30 karakter: huruf kecil, angka, titik, garis bawah, atau strip.';
+      else if (db.users.some((u) => u.id_user !== selfId && u.username.toLowerCase() === username)) f.username = 'Nama pengguna sudah dipakai.';
       if (!EMAIL_RE.test(email)) f.email = 'Format email belum benar.';
       else if (db.users.some((u) => u.id_user !== selfId && u.email.toLowerCase() === email.toLowerCase())) f.email = 'Email sudah terdaftar.';
       if (!(passwordOptional && pw === '') && pw.length < 6) f.password = 'Kata sandi minimal 6 karakter.';
       if (Object.keys(f).length) validasi(f);
-      return { nama, nim, email, pw };
+      return { nama, nim, username, email, pw };
     }
 
     function validateKegiatan(input) {
@@ -167,8 +171,9 @@
       async login(identifier, password) {
         const db = load();
         const id = String(identifier || '').trim();
-        const u = db.users.find((x) => (x.nim && x.nim === id) || x.email.toLowerCase() === id.toLowerCase());
-        if (!u || u.password !== String(password || '')) fail(401, 'kredensial_salah', 'NIM/email atau kata sandi salah.');
+        const key = id.toLowerCase(); // login = username atau email (tak peka huruf besar); NIM bukan untuk login
+        const u = db.users.find((x) => x.username.toLowerCase() === key || x.email.toLowerCase() === key);
+        if (!u || u.password !== String(password || '')) fail(401, 'kredensial_salah', 'Nama pengguna/email atau kata sandi salah.');
         storage.setItem(SESSION_KEY, JSON.stringify({ id_user: u.id_user }));
         return publicUser(u);
       },
@@ -183,7 +188,7 @@
         requireRole(db, 'admin');
         const term = String((q && q.q) || '').trim().toLowerCase();
         let list = db.users.filter((u) => u.role === 'anggota');
-        if (term) list = list.filter((u) => u.nama_lengkap.toLowerCase().includes(term) || (u.nim || '').toLowerCase().includes(term));
+        if (term) list = list.filter((u) => u.nama_lengkap.toLowerCase().includes(term) || (u.nim || '').toLowerCase().includes(term) || u.username.toLowerCase().includes(term));
         list.sort((a, b) => a.nama_lengkap.localeCompare(b.nama_lengkap, 'id'));
         const res = paginate(list, q && q.page);
         res.rows = res.rows.map(publicUser);
@@ -194,7 +199,7 @@
         requireRole(db, 'admin');
         const v = validateAnggota(db, input, null, false);
         const t = stamp(now());
-        const u = { id_user: ++db.seq.user, nama_lengkap: v.nama, nim: v.nim, email: v.email, password: v.pw, role: 'anggota', created_at: t, updated_at: t };
+        const u = { id_user: ++db.seq.user, nama_lengkap: v.nama, nim: v.nim, username: v.username, email: v.email, password: v.pw, role: 'anggota', created_at: t, updated_at: t };
         db.users.push(u);
         save(db);
         return publicUser(u);
@@ -205,7 +210,7 @@
         const u = db.users.find((x) => x.id_user === Number(id) && x.role === 'anggota');
         if (!u) fail(404, 'tidak_ditemukan', 'Anggota tidak ditemukan.');
         const v = validateAnggota(db, input, u.id_user, true);
-        u.nama_lengkap = v.nama; u.nim = v.nim; u.email = v.email;
+        u.nama_lengkap = v.nama; u.nim = v.nim; u.username = v.username; u.email = v.email;
         if (v.pw !== '') u.password = v.pw;
         u.updated_at = stamp(now());
         save(db);

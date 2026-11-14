@@ -18,7 +18,8 @@
     fields: [
       { name: 'nama_lengkap', label: 'Nama lengkap', autocomplete: 'off' },
       { name: 'nim', label: 'NIM', half: true },
-      { name: 'email', label: 'Email', type: 'email', half: true },
+      { name: 'username', label: 'Nama pengguna', half: true },
+      { name: 'email', label: 'Email', type: 'email' },
       { name: 'password', label: 'Kata sandi', type: 'password', autocomplete: 'new-password', hint: 'Minimal 6 karakter.' },
     ],
     async onSubmit(v) {
@@ -35,7 +36,7 @@
   }
   function openEdit(a) {
     editing = a;
-    modal.open({ nama_lengkap: a.nama_lengkap, nim: a.nim, email: a.email }, { title: 'Ubah anggota', hints: { password: 'Kosongkan jika tidak ingin mengganti kata sandi.' } });
+    modal.open({ nama_lengkap: a.nama_lengkap, nim: a.nim, username: a.username, email: a.email }, { title: 'Ubah anggota', hints: { password: 'Kosongkan jika tidak ingin mengganti kata sandi.' } });
   }
   async function remove(a) {
     const ok = await NS.ui.confirm({
@@ -70,6 +71,7 @@
       clear(listEl).append(NS.ui.table([
         { label: 'Nama', title: true, render: (a) => h('span', { class: 'cell-main' }, a.nama_lengkap) },
         { label: 'NIM', render: (a) => h('span', { class: 'num' }, a.nim) },
+        { label: 'Nama pengguna', render: (a) => a.username },
         { label: 'Email', render: (a) => a.email },
         { label: '', actions: true, render: (a) => h('div', { class: 'actions' },
             h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: () => openEdit(a) }, 'Ubah'),

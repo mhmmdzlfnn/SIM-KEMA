@@ -14,7 +14,7 @@
     err.hidden = true;
     const id = form.identifier.value.trim();
     const pw = form.password.value;
-    if (!id || !pw) { showError('Isi NIM atau email dan kata sandi.'); return; }
+    if (!id || !pw) { showError('Isi nama pengguna atau email dan kata sandi.'); return; }
     btn.disabled = true;
     btn.textContent = 'Memeriksa…';
     try {

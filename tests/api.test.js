@@ -13,13 +13,16 @@ function setup(t0 = new Date(2026, 10, 14, 9, 0, 0), storage = mem()) {
 }
 const rejects = (p, code) => assert.rejects(p, (e) => e.code === code, `harus ditolak dengan ${code}`);
 const admin = (api) => api.login('admin@simkema.local', 'admin123');
-const anggotaInput = (n, extra = {}) => ({ nama_lengkap: `Anggota ${n}`, nim: `21${String(n).padStart(5, '0')}`, email: `a${n}@kampus.id`, password: 'rahasia1', ...extra });
+const anggotaInput = (n, extra = {}) => ({ nama_lengkap: `Anggota ${n}`, nim: `21${String(n).padStart(5, '0')}`, username: `user${n}`, email: `a${n}@kampus.id`, password: 'rahasia1', ...extra });
 const kegInput = (extra = {}) => ({ nama_kegiatan: 'Rapat Rutin', deskripsi: 'Rapat', tanggal: '2026-11-14', waktu_mulai: '08:00', waktu_selesai: '10:00', ...extra });
 
-test('login lewat NIM dan lewat email dengan huruf besar', async () => {
+test('login lewat username dan lewat email, tak peka huruf besar; NIM tidak bisa dipakai login', async () => {
   const { api } = setup();
-  assert.equal((await api.login('2110001', 'anggota123')).role, 'anggota');
+  assert.equal((await api.login('rafi', 'anggota123')).role, 'anggota');
+  assert.equal((await api.login('RAFI', 'anggota123')).role, 'anggota');
   assert.equal((await api.login('ADMIN@SimKema.local', 'admin123')).role, 'admin');
+  assert.equal((await api.login('admin', 'admin123')).role, 'admin');
+  await rejects(api.login('2110001', 'anggota123'), 'kredensial_salah');
   assert.equal((await api.me()).role, 'admin');
   await api.logout();
   assert.equal(await api.me(), null);
@@ -36,7 +39,7 @@ test('createAnggota memvalidasi per field', async () => {
   await admin(api);
   await assert.rejects(api.createAnggota({ nama_lengkap: '', nim: '', email: 'bukan-email', password: '123' }), (e) => {
     assert.equal(e.code, 'validasi');
-    assert.deepEqual(Object.keys(e.fields).sort(), ['email', 'nama_lengkap', 'nim', 'password']);
+    assert.deepEqual(Object.keys(e.fields).sort(), ['email', 'nama_lengkap', 'nim', 'password', 'username']);
     return true;
   });
 });
@@ -47,18 +50,30 @@ test('NIM dan email ganda ditolak (email tak peka huruf besar)', async () => {
   await api.createAnggota(anggotaInput(1));
   await assert.rejects(api.createAnggota(anggotaInput(2, { nim: '2100001' })), (e) => e.code === 'validasi' && !!e.fields.nim);
   await assert.rejects(api.createAnggota(anggotaInput(3, { email: 'A1@KAMPUS.ID' })), (e) => e.code === 'validasi' && !!e.fields.email);
+  await assert.rejects(api.createAnggota(anggotaInput(4, { username: 'USER1' })), (e) => e.code === 'validasi' && !!e.fields.username);
+  await assert.rejects(api.createAnggota(anggotaInput(5, { username: 'rafi' })), (e) => e.code === 'validasi' && !!e.fields.username, 'bentrok dengan username anggota demo');
+});
+
+test('username: 3-30 karakter huruf kecil/angka/titik/garis bawah/strip, tanpa spasi atau @', async () => {
+  const { api } = setup();
+  await admin(api);
+  for (const bad of ['ab', 'a b c', 'x@y', 'Ünal', 'a'.repeat(31)]) {
+    await assert.rejects(api.createAnggota(anggotaInput(9, { username: bad })), (e) => e.code === 'validasi' && !!e.fields.username, `harus ditolak: ${bad}`);
+  }
+  const u = await api.createAnggota(anggotaInput(9, { username: '  Budi.Santoso_9-x ' }));
+  assert.equal(u.username, 'budi.santoso_9-x', 'disimpan huruf kecil dan dipangkas');
 });
 
 test('updateAnggota dengan sandi kosong tidak mengubah sandi; sandi baru berlaku', async () => {
   const { api } = setup();
   await admin(api);
   const u = await api.createAnggota(anggotaInput(1));
-  await api.updateAnggota(u.id_user, { nama_lengkap: 'Baru', nim: u.nim, email: u.email, password: '' });
-  await api.login(u.nim, 'rahasia1');
+  await api.updateAnggota(u.id_user, { nama_lengkap: 'Baru', nim: u.nim, username: u.username, email: u.email, password: '' });
+  await api.login(u.username, 'rahasia1');
   await admin(api);
-  await api.updateAnggota(u.id_user, { nama_lengkap: 'Baru', nim: u.nim, email: u.email, password: 'sandibaru9' });
-  await rejects(api.login(u.nim, 'rahasia1'), 'kredensial_salah');
-  assert.equal((await api.login(u.nim, 'sandibaru9')).nama_lengkap, 'Baru');
+  await api.updateAnggota(u.id_user, { nama_lengkap: 'Baru', nim: u.nim, username: u.username, email: u.email, password: 'sandibaru9' });
+  await rejects(api.login(u.username, 'rahasia1'), 'kredensial_salah');
+  assert.equal((await api.login(u.username, 'sandibaru9')).nama_lengkap, 'Baru');
 });
 
 test('akun admin tidak bisa dihapus; menghapus anggota ikut menghapus kehadirannya', async () => {
@@ -67,7 +82,7 @@ test('akun admin tidak bisa dihapus; menghapus anggota ikut menghapus kehadirann
   await rejects(api.deleteAnggota(a.id_user), 'admin_tidak_bisa_dihapus');
   const u = await api.createAnggota(anggotaInput(1));
   const k = await api.createKegiatan(kegInput());
-  await api.login(u.nim, 'rahasia1');
+  await api.login(u.username, 'rahasia1');
   await api.absen(k.id_kegiatan);
   await admin(api);
   await api.deleteAnggota(u.id_user);
@@ -91,7 +106,7 @@ test('absen sah tepat di waktu_mulai dan waktu_selesai, ditolak semenit di luar'
   for (let n = 1; n <= 4; n++) users.push(await api.createAnggota(anggotaInput(n)));
   const tryAt = async (u, h, m) => {
     clock.t = new Date(2026, 10, 14, h, m, 0);
-    await api.login(u.nim, 'rahasia1');
+    await api.login(u.username, 'rahasia1');
     return api.absen(k.id_kegiatan);
   };
   await rejects(tryAt(users[0], 7, 59), 'belum_mulai');
@@ -105,7 +120,7 @@ test('absen kedua ditolak sudah_absen dan hanya satu catatan', async () => {
   await admin(api);
   const u = await api.createAnggota(anggotaInput(1));
   const k = await api.createKegiatan(kegInput());
-  await api.login(u.nim, 'rahasia1');
+  await api.login(u.username, 'rahasia1');
   await api.absen(k.id_kegiatan);
   await rejects(api.absen(k.id_kegiatan), 'sudah_absen');
   assert.equal((await api.riwayat()).length, 1);
@@ -116,7 +131,7 @@ test('admin tidak bisa absen; id kegiatan tak ada menghasilkan tidak_ditemukan',
   await admin(api);
   const k = await api.createKegiatan(kegInput());
   await rejects(api.absen(k.id_kegiatan), 'bukan_anggota');
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   await rejects(api.absen(9999), 'tidak_ditemukan');
 });
 
@@ -124,7 +139,7 @@ test('izin peran: anggota dilarang, tanpa login tidak_login', async () => {
   const { api } = setup();
   await rejects(api.listAnggota({}), 'tidak_login');
   await rejects(api.absen(1), 'tidak_login');
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   await rejects(api.listAnggota({}), 'dilarang');
   await rejects(api.createKegiatan(kegInput()), 'dilarang');
   await rejects(api.rekap(1), 'dilarang');
@@ -137,7 +152,7 @@ test('rekap tidak menghitung admin dan memisahkan hadir/belum', async () => {
   await admin(api);
   const u = await api.createAnggota(anggotaInput(1));
   const k = await api.createKegiatan(kegInput());
-  await api.login(u.nim, 'rahasia1');
+  await api.login(u.username, 'rahasia1');
   await api.absen(k.id_kegiatan);
   await admin(api);
   const r = await api.rekap(k.id_kegiatan);
@@ -151,7 +166,7 @@ test('dashboard.rataRata hanya dari kegiatan selesai, null bila tidak ada', asyn
   await admin(api);
   assert.equal((await api.dashboard()).rataRata, null);
   const k = await api.createKegiatan(kegInput());
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   await api.absen(k.id_kegiatan);
   await admin(api);
   assert.equal((await api.dashboard()).rataRata, null, 'kegiatan berlangsung belum dihitung');
@@ -167,7 +182,7 @@ test('rekapCsv berawalan BOM dan menetralkan sel berawalan = + - @', async () =>
   await admin(api);
   const u = await api.createAnggota(anggotaInput(1, { nama_lengkap: '=HYPERLINK("x")' }));
   const k = await api.createKegiatan(kegInput());
-  await api.login(u.nim, 'rahasia1');
+  await api.login(u.username, 'rahasia1');
   await api.absen(k.id_kegiatan);
   await admin(api);
   const csv = await api.rekapCsv(k.id_kegiatan);
@@ -196,7 +211,7 @@ test('listKegiatan memuat status, hitungan, dan sudah_absen untuk anggota', asyn
   const k1 = await api.createKegiatan(kegInput());
   await api.createKegiatan(kegInput({ nama_kegiatan: 'Besok', tanggal: '2026-11-15' }));
   await api.createKegiatan(kegInput({ nama_kegiatan: 'Kemarin', tanggal: '2026-11-13' }));
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   await api.absen(k1.id_kegiatan);
   const { rows } = await api.listKegiatan({});
   const by = Object.fromEntries(rows.map((r) => [r.nama_kegiatan, r]));
@@ -214,36 +229,36 @@ test('riwayat hanya milik pengguna yang login', async () => {
   await admin(api);
   const u = await api.createAnggota(anggotaInput(1));
   const k = await api.createKegiatan(kegInput());
-  await api.login(u.nim, 'rahasia1');
+  await api.login(u.username, 'rahasia1');
   await api.absen(k.id_kegiatan);
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   assert.equal((await api.riwayat()).length, 0);
-  await api.login(u.nim, 'rahasia1');
+  await api.login(u.username, 'rahasia1');
   const r = await api.riwayat();
   assert.deepEqual(r.map((x) => [x.nama_kegiatan, x.status]), [['Rapat Rutin', 'Hadir']]);
 });
 
 test('ubahSandi memeriksa sandi lama dan panjang minimal', async () => {
   const { api } = setup();
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   await rejects(api.ubahSandi({ lama: 'salah', baru: 'barubaru' }), 'kredensial_salah');
   await assert.rejects(api.ubahSandi({ lama: 'anggota123', baru: '123' }), (e) => e.code === 'validasi' && !!e.fields.baru);
   await api.ubahSandi({ lama: 'anggota123', baru: 'barubaru' });
-  await api.login('2110001', 'barubaru');
+  await api.login('rafi', 'barubaru');
 });
 
 test('updateKegiatan mempertahankan kehadiran; deleteKegiatan menghapusnya', async () => {
   const { api } = setup();
   await admin(api);
   const k = await api.createKegiatan(kegInput());
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   await api.absen(k.id_kegiatan);
   await admin(api);
   await api.updateKegiatan(k.id_kegiatan, kegInput({ waktu_mulai: '08:30' }));
   assert.equal((await api.rekap(k.id_kegiatan)).hadir.length, 1);
   await api.deleteKegiatan(k.id_kegiatan);
   await rejects(api.getKegiatan(k.id_kegiatan), 'tidak_ditemukan');
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   assert.equal((await api.riwayat()).length, 0);
 });
 
@@ -304,7 +319,7 @@ test('data demo memuat dua kegiatan berlangsung yang belum diabsen anggota demo'
   for (const [h, m] of [[0, 5], [10, 0], [23, 50]]) {
     const t = { v: new Date(2026, 10, 14, h, m, 0) };
     const { api } = demoApi(t);
-    await api.login('2110001', 'anggota123');
+    await api.login('rafi', 'anggota123');
     const live = (await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung');
     assert.equal(live.length, 2, `jam ${h}:${m}`);
     assert.ok(live.every((k) => !k.sudah_absen));
@@ -327,7 +342,7 @@ test('data demo dibuat ulang otomatis bila dibuka di hari berbeda', async () => 
 test('resetDemo mengembalikan data contoh tanpa mengeluarkan pengguna', async () => {
   const t = { v: new Date(2026, 10, 14, 10, 0, 0) };
   const { api } = demoApi(t);
-  await api.login('2110001', 'anggota123');
+  await api.login('rafi', 'anggota123');
   const live = (await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung');
   for (const k of live) await api.absen(k.id_kegiatan);
   assert.ok((await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung').every((k) => k.sudah_absen));
