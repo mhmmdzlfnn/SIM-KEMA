@@ -228,18 +228,26 @@
         h('div', { class: 'modal-head' }, h('h2', { id: 'confirm-title' }, o.title)),
         h('div', { class: 'modal-body' }, h('p', null, o.message)),
         h('div', { class: 'modal-foot' }, no, ok));
-      let result = false;
-      ok.addEventListener('click', () => { result = true; dlg.close(); });
-      no.addEventListener('click', () => dlg.close());
-      dlg.addEventListener('close', () => { dlg.remove(); resolve(result); });
+      ok.addEventListener('click', () => { resolve(true); dlg.close(); });
+      no.addEventListener('click', () => { resolve(false); dlg.close(); });
+      dlg.addEventListener('close', () => { dlg.remove(); resolve(false); }); // Esc; resolve kedua diabaikan
       document.body.append(dlg);
       dlg.showModal();
       no.focus();
     });
   }
 
+  /** table([{label, render(row)->Node|string, title?, right?, actions?}], rows) → pembungkus tabel (menumpuk di HP). */
+  function table(cols, rows) {
+    const cls = (c) => [c.right && 'right', c.title && 'cell-title', c.actions && 'actions-cell'].filter(Boolean).join(' ') || null;
+    return h('div', { class: 'table-wrap' },
+      h('table', { class: 'table table--stack' },
+        h('thead', null, h('tr', null, cols.map((c) => h('th', { class: c.right ? 'right' : null }, c.label || '')))),
+        h('tbody', null, rows.map((r) => h('tr', null, cols.map((c) => h('td', { class: cls(c), 'data-label': c.label || null }, c.render(r))))))));
+  }
+
   NS.ui = {
-    esc, h, clear, formatTanggal, formatTanggalPanjang, formatWaktu, formatCap, formatJam, formatPersen, periode, parseTanggal,
+    table, esc, h, clear, formatTanggal, formatTanggalPanjang, formatWaktu, formatCap, formatJam, formatPersen, periode, parseTanggal,
     statusBadge, toast, apiError, empty, skeleton, done, errorState, pager, debounce,
     setFieldErrors, clearFieldErrors, openModal, closeModal, formModal, confirm,
   };

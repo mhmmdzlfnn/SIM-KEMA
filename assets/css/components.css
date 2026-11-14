@@ -34,8 +34,9 @@
 .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--danger); }
 .field.has-error .field-error { display: block; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s4); }
-.field-row .field + .field { margin-top: 0; }
-.field-row .field { margin-top: 0; }
+.field-row .field, .field-row .field + .field { margin-top: 0; }
+.field-row + .field, .field + .field-row { margin-top: var(--s4); }
+.field.has-error .hint { display: none; }
 .form-error {
   margin-top: var(--s4); padding: 10px 12px; border-radius: var(--r-sm);
   background: var(--danger-tint); color: var(--danger); font-size: 14px; font-weight: 500;

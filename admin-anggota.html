@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Anggota · SIM-KEMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body hidden>
+  <div class="app">
+    <aside class="sidebar" id="shell-nav"></aside>
+    <main class="main" id="main">
+      <div class="page-head">
+        <div>
+          <h1>Kelola Anggota</h1>
+          <p>Akun anggota organisasi. Anggota masuk dengan NIM atau email.</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="btn-tambah">Tambah anggota</button>
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <label class="sr-only" for="cari">Cari anggota</label>
+          <input id="cari" type="search" placeholder="Cari nama atau NIM" autocomplete="off">
+        </div>
+      </div>
+      <div id="daftar"></div>
+      <div class="pager" id="pager"></div>
+    </main>
+  </div>
+  <noscript><style>body[hidden]{display:block!important}</style><p style="padding:16px">Halaman ini membutuhkan JavaScript.</p></noscript>
+
+  <script src="assets/js/mock-data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/session.js"></script>
+  <script src="assets/js/shell.js"></script>
+  <script src="assets/js/pages/admin-anggota.js"></script>
+</body>
+</html>
