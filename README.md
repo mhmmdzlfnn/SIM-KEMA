@@ -5,7 +5,7 @@ Tahap ini: **frontend lengkap 8 layar dengan data tiruan** (tersimpan di browser
 
 ## Menjalankan
 
-Tanpa instalasi apa pun, pakai salah satu:
+Tidak ada langkah build atau `npm install`. Pakai salah satu (cara pertama butuh Node.js dan koneksi internet sekali untuk mengunduh `serve`):
 
 ```bash
 npx serve .          # lalu buka alamat yang dicetak (disarankan)

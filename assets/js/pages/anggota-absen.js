@@ -7,6 +7,7 @@
   const isi = document.getElementById('isi');
   let timer = null;
   let busy = false;
+  let lastBoundary = 0;
 
   const at = (k, hhmm) => new Date(`${k.tanggal}T${hhmm}:00`);
   const clock = (ms) => {
@@ -45,9 +46,18 @@
 
     if (!k.sudah_absen && k.status !== 'selesai') {
       const target = k.status === 'akan_datang' ? at(k, k.waktu_mulai) : at(k, k.waktu_selesai);
+      // Hitung mundur dari jam SERVER (waktu_server), bukan jam perangkat; selisih zona/jam perangkat saling meniadakan.
+      const offset = k.waktu_server ? new Date(k.waktu_server.replace(' ', 'T')) - Date.now() : 0;
       const tick = () => {
-        const left = target - new Date();
-        if (left <= 0) { stop(); refresh(); return; }
+        const left = target - (Date.now() + offset);
+        if (left <= 0) {
+          stop();
+          // Muat ulang status dari server; jika baru saja memuat ulang di batas ini, beri jeda agar tidak membanjiri server.
+          const wait = Date.now() - lastBoundary < 4000 ? 4000 : 600;
+          lastBoundary = Date.now();
+          setTimeout(() => refresh(), wait);
+          return;
+        }
         countdown.textContent = clock(left);
       };
       tick();
@@ -61,7 +71,9 @@
         await NS.api.absen(k.id_kegiatan);
         NS.ui.toast('Kehadiran Anda tercatat.');
       } catch (err) {
-        NS.ui.apiError(err);
+        // "sudah absen" = kehadiran memang tercatat (dua tab / ulang kirim): bukan galat bagi anggota.
+        if (err && err.code === 'sudah_absen') NS.ui.toast('Kehadiran Anda sudah tercatat.');
+        else NS.ui.apiError(err);
       } finally {
         busy = false;
         refresh();

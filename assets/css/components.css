@@ -127,13 +127,14 @@ dialog.modal[open] { animation: modal-in 0.16s var(--ease); }
   .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .field-row { grid-template-columns: 1fr; }
   .toasts { right: var(--s4); bottom: calc(var(--tabbar-h) + var(--s4)); }
+  .btn-sm { min-height: 44px; }
 
   /* tabel menjadi blok bertumpuk di layar kecil */
   .table--stack thead { display: none; }
   .table--stack, .table--stack tbody, .table--stack tr, .table--stack td { display: block; width: 100%; }
   .table--stack tr { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
   .table--stack tr:last-child { border-bottom: 0; }
-  .table--stack td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; gap: var(--s4); text-align: right; }
+  .table--stack td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; gap: var(--s4); text-align: right; overflow-wrap: anywhere; }
   .table--stack td::before { content: attr(data-label); color: var(--muted); font-size: 13px; font-weight: 500; text-align: left; flex: none; }
   .table--stack td.cell-title { display: block; text-align: left; padding-bottom: 6px; }
   .table--stack td.cell-title::before { display: none; }

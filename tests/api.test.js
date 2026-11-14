@@ -255,3 +255,44 @@ test('data dan sesi bertahan di storage yang sama', async () => {
   assert.equal((await api2.me()).role, 'admin');
   assert.equal((await api2.listAnggota({})).total, 2);
 });
+
+// ---- Putaran perbaikan setelah review akhir ----
+test('Kegiatan memuat waktu_server (jam server) agar hitung mundur tidak bergantung jam perangkat', async () => {
+  const { api, clock } = setup();
+  await admin(api);
+  const k = await api.createKegiatan(kegInput());
+  clock.t = new Date(2026, 10, 14, 9, 5, 7);
+  assert.equal((await api.getKegiatan(k.id_kegiatan)).waktu_server, '2026-11-14 09:05:07');
+  assert.equal((await api.listKegiatan({})).rows[0].waktu_server, '2026-11-14 09:05:07');
+});
+
+test('dashboard.terbaru memuat yang berlangsung lebih dulu meski ada banyak kegiatan mendatang', async () => {
+  const { api } = setup();
+  await admin(api);
+  for (let d = 15; d <= 21; d++) await api.createKegiatan(kegInput({ nama_kegiatan: `Nanti ${d}`, tanggal: `2026-11-${d}` }));
+  await api.createKegiatan(kegInput({ nama_kegiatan: 'Sekarang' }));
+  await api.createKegiatan(kegInput({ nama_kegiatan: 'Kemarin', tanggal: '2026-11-13' }));
+  const t = (await api.dashboard()).terbaru;
+  assert.equal(t.length, 5);
+  assert.deepEqual(t.map((k) => k.nama_kegiatan), ['Sekarang', 'Nanti 15', 'Nanti 16', 'Nanti 17', 'Nanti 18']);
+});
+
+test('listKegiatan: berlangsung, lalu akan datang terdekat, lalu selesai terbaru; halaman di luar rentang dijepit', async () => {
+  const { api } = setup();
+  await admin(api);
+  await api.createKegiatan(kegInput({ nama_kegiatan: 'Lama', tanggal: '2026-11-01' }));
+  await api.createKegiatan(kegInput({ nama_kegiatan: 'Kemarin', tanggal: '2026-11-13' }));
+  await api.createKegiatan(kegInput({ nama_kegiatan: 'Lusa', tanggal: '2026-11-16' }));
+  await api.createKegiatan(kegInput({ nama_kegiatan: 'Besok', tanggal: '2026-11-15' }));
+  await api.createKegiatan(kegInput({ nama_kegiatan: 'Sekarang' }));
+  const res = await api.listKegiatan({ page: 99 });
+  assert.equal(res.page, 1);
+  assert.deepEqual(res.rows.map((k) => k.nama_kegiatan), ['Sekarang', 'Besok', 'Lusa', 'Kemarin', 'Lama']);
+  assert.equal((await api.listAnggota({ page: -5 })).page, 1);
+});
+
+test('updateAnggota pada id admin → tidak_ditemukan', async () => {
+  const { api } = setup();
+  const a = await admin(api);
+  await rejects(api.updateAnggota(a.id_user, { nama_lengkap: 'X', nim: '1', email: 'x@y.id', password: '' }), 'tidak_ditemukan');
+});

@@ -101,7 +101,19 @@
         tanggal: k.tanggal, waktu_mulai: k.waktu_mulai, waktu_selesai: k.waktu_selesai,
         status: statusOf(k, now()), jumlah_hadir: hadir.length, jumlah_anggota: ids.length,
         sudah_absen: !!mine, waktu_absensi: mine ? mine.waktu_absensi : null,
+        waktu_server: stamp(now()), // jam server; frontend menghitung mundur dari sini, bukan dari jam perangkat
       };
+    }
+
+    // Urutan kegiatan: berlangsung, lalu akan datang (terdekat dulu), lalu selesai (terbaru dulu).
+    function urutkan(rows) {
+      const key = (r) => `${r.tanggal} ${r.waktu_mulai}`;
+      const grup = (s) => rows.filter((r) => r.status === s);
+      return [
+        ...grup('berlangsung').sort((a, b) => key(a).localeCompare(key(b))),
+        ...grup('akan_datang').sort((a, b) => key(a).localeCompare(key(b))),
+        ...grup('selesai').sort((a, b) => key(b).localeCompare(key(a))),
+      ];
     }
 
     function paginate(list, page) {
@@ -207,15 +219,7 @@
       async listKegiatan(q) {
         const db = load();
         const viewer = requireLogin(db);
-        const rows = db.kegiatan.map((k) => kegiatanRow(db, k, viewer));
-        const key = (r) => `${r.tanggal} ${r.waktu_mulai}`;
-        const grup = (s) => rows.filter((r) => r.status === s);
-        const ordered = [
-          ...grup('berlangsung').sort((a, b) => key(a).localeCompare(key(b))),
-          ...grup('akan_datang').sort((a, b) => key(a).localeCompare(key(b))),
-          ...grup('selesai').sort((a, b) => key(b).localeCompare(key(a))),
-        ];
-        return paginate(ordered, q && q.page);
+        return paginate(urutkan(db.kegiatan.map((k) => kegiatanRow(db, k, viewer))), q && q.page);
       },
       async getKegiatan(id) {
         const db = load();
@@ -275,13 +279,12 @@
         const rows = db.kegiatan.map((k) => kegiatanRow(db, k, admin));
         const selesai = rows.filter((r) => r.status === 'selesai' && r.jumlah_anggota > 0);
         const rataRata = selesai.length ? selesai.reduce((a, r) => a + r.jumlah_hadir / r.jumlah_anggota, 0) / selesai.length : null;
-        const key = (r) => `${r.tanggal} ${r.waktu_mulai}`;
         return {
           totalAnggota: anggotaIds(db).length,
           totalKegiatan: rows.length,
           berlangsung: rows.filter((r) => r.status === 'berlangsung'),
           rataRata,
-          terbaru: rows.slice().sort((a, b) => key(b).localeCompare(key(a))).slice(0, 5),
+          terbaru: urutkan(rows).slice(0, 5),
         };
       },
       async rekap(idKegiatan) {

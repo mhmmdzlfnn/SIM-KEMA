@@ -63,7 +63,12 @@
     box.append(t);
     setTimeout(() => t.remove(), type === 'error' ? 6000 : 3800);
   }
-  const apiError = (err) => toast((err && err.message) || 'Terjadi kesalahan. Coba lagi.', 'error');
+  // Sesi habis / keluar dari tab lain: kembali ke halaman masuk, bukan "Coba lagi" yang tak akan berhasil.
+  function sessionExpired(err) {
+    if (err && err.code === 'tidak_login') { location.replace('index.html'); return true; }
+    return false;
+  }
+  const apiError = (err) => { if (!sessionExpired(err)) toast((err && err.message) || 'Terjadi kesalahan. Coba lagi.', 'error'); };
 
   // ---------- Keadaan ----------
   function empty(el, o) {
@@ -79,6 +84,7 @@
   function done(el) { el.removeAttribute('aria-busy'); }
   function errorState(el, err, retry) {
     done(el);
+    if (sessionExpired(err)) return;
     empty(el, {
       title: 'Data belum bisa dimuat',
       text: (err && err.message) || 'Terjadi kesalahan.',
@@ -190,6 +196,7 @@
         await o.onSubmit(values);
         dlg.close();
       } catch (err) {
+        if (sessionExpired(err)) return;
         if (err && err.fields) setFieldErrors(form, err.fields);
         else bodyEl.append(h('p', { class: 'form-error', role: 'alert' }, (err && err.message) || 'Terjadi kesalahan. Coba lagi.'));
       } finally {
