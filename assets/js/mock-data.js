@@ -43,13 +43,13 @@
     db.seq.user = users.length;
 
     const nowMin = now.getHours() * 60 + now.getMinutes();
-    // Dua kegiatan berlangsung yang belum diabsen anggota demo (id 2), supaya fitur absen selalu bisa diperlihatkan.
-    const live = (before, after) => [Math.max(0, nowMin - before), Math.min(1439, nowMin + after)];
-    const [m1, s1] = live(30, 180);
-    const [m2, s2] = live(10, 120);
+    // Satu kegiatan berlangsung yang belum diabsen anggota demo (id 2), supaya fitur absen selalu bisa diperlihatkan.
+    // Jadwal tidak boleh bentrok, jadi kegiatan lain sehari yang sama tidak dibuat.
+    const m1 = Math.max(0, nowMin - 30);
+    const s1 = Math.min(1439, nowMin + 180);
     const kegiatan = [
       { nama: 'Rapat Koordinasi Pengurus', desk: 'Evaluasi program kerja bulan ini dan pembagian tugas kegiatan berikutnya.', day: 0, m: m1, s: s1, hadir: [3, 4, 5, 7, 9] },
-      { nama: 'Latihan Notulensi Rapat', desk: 'Latihan mencatat dan menyusun notulen rapat bersama pengurus.', day: 0, m: m2, s: s2, hadir: [4, 6] },
+      { nama: 'Latihan Notulensi Rapat', desk: 'Latihan mencatat dan menyusun notulen rapat bersama pengurus.', day: 1, m: 9 * 60, s: 11 * 60, hadir: [] },
       { nama: 'Workshop Public Speaking', desk: 'Latihan berbicara di depan umum bersama alumni. Bawa laptop dan semangat.', day: 2, m: 13 * 60, s: 15 * 60, hadir: [] },
       { nama: 'Seminar Kewirausahaan', desk: 'Seminar terbuka tentang memulai usaha dari kampus.', day: 5, m: 9 * 60, s: 12 * 60, hadir: [] },
       { nama: 'Rapat Rutin Mingguan', desk: 'Rapat mingguan seluruh anggota.', day: -3, m: 16 * 60, s: 17 * 60 + 30, hadir: [2, 3, 4, 5, 6, 8, 9, 10, 12] },

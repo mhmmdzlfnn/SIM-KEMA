@@ -27,7 +27,7 @@
 })(typeof self !== 'undefined' ? self : this, function (mockData) {
   const DB_KEY = 'simkema.db';
   const SESSION_KEY = 'simkema.session';
-  const DB_VERSION = 2; // naikkan bila bentuk data berubah; data tiruan lama di browser dibuat ulang otomatis
+  const DB_VERSION = 3; // naikkan bila bentuk data berubah; data tiruan lama di browser dibuat ulang otomatis
   const PER_PAGE = 20;
   const USERNAME_RE = /^[a-z0-9._-]{3,30}$/;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -151,7 +151,7 @@
       return { nama, nim, username, email, pw };
     }
 
-    function validateKegiatan(input) {
+    function validateKegiatan(db, input, selfId) {
       const f = {};
       const nama = String(input.nama_kegiatan || '').trim();
       if (!nama) f.nama_kegiatan = 'Nama kegiatan wajib diisi.';
@@ -159,6 +159,17 @@
       if (!TIME_RE.test(String(input.waktu_mulai || ''))) f.waktu_mulai = 'Waktu mulai wajib diisi.';
       if (!TIME_RE.test(String(input.waktu_selesai || ''))) f.waktu_selesai = 'Waktu selesai wajib diisi.';
       else if (!f.waktu_mulai && input.waktu_selesai <= input.waktu_mulai) f.waktu_selesai = 'Waktu selesai harus setelah waktu mulai.';
+      // Jadwal tidak boleh bentrok pada hari yang sama. Batas akhir absen inklusif, jadi kegiatan lain baru boleh
+      // mulai SETELAH kegiatan sebelumnya selesai (paling cepat semenit sesudahnya).
+      if (!f.tanggal && !f.waktu_mulai && !f.waktu_selesai) {
+        const jam = (t) => t.replace(':', '.');
+        const x = db.kegiatan.find((k) => k.id_kegiatan !== selfId && k.tanggal === input.tanggal
+          && input.waktu_mulai <= k.waktu_selesai && input.waktu_selesai >= k.waktu_mulai);
+        if (x) {
+          f.waktu_mulai = `Bentrok dengan “${x.nama_kegiatan}” (${jam(x.waktu_mulai)}–${jam(x.waktu_selesai)}).`;
+          f.waktu_selesai = `Mulai setelah ${jam(x.waktu_selesai)} atau selesai sebelum ${jam(x.waktu_mulai)}.`;
+        }
+      }
       if (Object.keys(f).length) validasi(f);
       return { nama_kegiatan: nama, deskripsi: String(input.deskripsi || '').trim(), tanggal: input.tanggal, waktu_mulai: input.waktu_mulai, waktu_selesai: input.waktu_selesai };
     }
@@ -244,7 +255,7 @@
       async createKegiatan(input) {
         const db = load();
         const admin = requireRole(db, 'admin');
-        const v = validateKegiatan(input);
+        const v = validateKegiatan(db, input, null);
         const t = stamp(now());
         const k = { id_kegiatan: ++db.seq.kegiatan, id_admin: admin.id_user, ...v, created_at: t, updated_at: t };
         db.kegiatan.push(k);
@@ -256,7 +267,7 @@
         const admin = requireRole(db, 'admin');
         const k = db.kegiatan.find((x) => x.id_kegiatan === Number(id));
         if (!k) fail(404, 'tidak_ditemukan', 'Kegiatan tidak ditemukan.');
-        Object.assign(k, validateKegiatan(input), { updated_at: stamp(now()) });
+        Object.assign(k, validateKegiatan(db, input, k.id_kegiatan), { updated_at: stamp(now()) });
         save(db);
         return kegiatanRow(db, k, admin);
       },

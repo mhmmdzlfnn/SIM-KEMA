@@ -97,14 +97,14 @@
     if (!info.total) return;
     const awal = (info.page - 1) * 20 + 1;
     const akhir = Math.min(info.page * 20, info.total);
-    container.append(
+    append(container, [
       h('span', { class: 'num' }, `${awal}–${akhir} dari ${info.total}`),
       info.pages > 1
         ? h('div', { class: 'pager-btns' },
             h('button', { class: 'btn btn-ghost btn-sm', type: 'button', disabled: info.page <= 1, onclick: () => onPage(info.page - 1) }, 'Sebelumnya'),
             h('button', { class: 'btn btn-ghost btn-sm', type: 'button', disabled: info.page >= info.pages, onclick: () => onPage(info.page + 1) }, 'Berikutnya'))
-        : null
-    );
+        : null,
+    ]);
   }
 
   function debounce(fn, ms) {

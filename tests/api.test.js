@@ -315,14 +315,19 @@ test('updateAnggota pada id admin → tidak_ditemukan', async () => {
 // ---- Mode demo: selalu ada kegiatan untuk diabsen ----
 const demoApi = (t, storage = mem()) => ({ storage, api: createApi({ storage, now: () => t.v, seed: 'demo' }) });
 
-test('data demo memuat dua kegiatan berlangsung yang belum diabsen anggota demo', async () => {
+test('data demo memuat satu kegiatan berlangsung yang belum diabsen anggota demo, dan tidak ada jadwal bentrok', async () => {
   for (const [h, m] of [[0, 5], [10, 0], [23, 50]]) {
     const t = { v: new Date(2026, 10, 14, h, m, 0) };
     const { api } = demoApi(t);
     await api.login('rafi', 'anggota123');
     const live = (await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung');
-    assert.equal(live.length, 2, `jam ${h}:${m}`);
+    assert.equal(live.length, 1, `jam ${h}:${m}`);
     assert.ok(live.every((k) => !k.sudah_absen));
+    const all = (await api.listKegiatan({})).rows;
+    for (const a of all) for (const b of all) {
+      if (a.id_kegiatan >= b.id_kegiatan || a.tanggal !== b.tanggal) continue;
+      assert.ok(a.waktu_mulai > b.waktu_selesai || a.waktu_selesai < b.waktu_mulai, `bentrok: ${a.nama_kegiatan} dan ${b.nama_kegiatan} jam ${h}:${m}`);
+    }
   }
 });
 
@@ -336,7 +341,7 @@ test('data demo dibuat ulang otomatis bila dibuka di hari berbeda', async () => 
   const next = createApi({ storage, now: () => t.v, seed: 'demo' });
   await next.login('admin@simkema.local', 'admin123');
   assert.equal((await next.listAnggota({})).total, 12, 'data hari lalu diganti data contoh baru');
-  assert.equal((await next.dashboard()).berlangsung.length, 2);
+  assert.equal((await next.dashboard()).berlangsung.length, 1);
 });
 
 test('resetDemo mengembalikan data contoh tanpa mengeluarkan pengguna', async () => {
@@ -378,4 +383,34 @@ test('login tidak error walau ada akun tanpa username di data', async () => {
   storage.setItem('simkema.db', JSON.stringify(db));
   const api = createApi({ storage, now: () => t.v, seed: 'minimal' });
   await assert.rejects(api.login('rafi', 'anggota123'), (e) => e.code === 'kredensial_salah', 'ditolak dengan galat biasa, bukan TypeError');
+});
+
+// ---- Jadwal tidak boleh bentrok ----
+test('kegiatan pada hari yang sama tidak boleh bentrok jamnya (mulai harus setelah kegiatan lain selesai)', async () => {
+  const { api } = setup();
+  await admin(api);
+  await api.createKegiatan(kegInput({ nama_kegiatan: 'A', waktu_mulai: '08:00', waktu_selesai: '10:00' }));
+  const bentrok = async (mulai, selesai) => assert.rejects(
+    api.createKegiatan(kegInput({ nama_kegiatan: 'B', waktu_mulai: mulai, waktu_selesai: selesai })),
+    (e) => e.code === 'validasi' && /A/.test(e.fields.waktu_mulai) && !!e.fields.waktu_selesai, `harus bentrok ${mulai}-${selesai}`);
+  await bentrok('09:00', '11:00');   // tumpang tindih sebagian
+  await bentrok('07:00', '08:30');   // tumpang tindih di awal
+  await bentrok('08:30', '09:30');   // di dalam
+  await bentrok('07:00', '11:00');   // membungkus
+  await bentrok('08:00', '10:00');   // persis sama
+  await bentrok('10:00', '12:00');   // mulai tepat saat A selesai (batas absen inklusif) -> bentrok
+  await bentrok('06:00', '08:00');   // selesai tepat saat A mulai
+  const ok1 = await api.createKegiatan(kegInput({ nama_kegiatan: 'B', waktu_mulai: '10:01', waktu_selesai: '12:00' }));
+  const ok2 = await api.createKegiatan(kegInput({ nama_kegiatan: 'C', waktu_mulai: '06:00', waktu_selesai: '07:59' }));
+  const ok3 = await api.createKegiatan(kegInput({ nama_kegiatan: 'D', tanggal: '2026-11-15', waktu_mulai: '08:00', waktu_selesai: '10:00' }));
+  assert.ok(ok1.id_kegiatan && ok2.id_kegiatan && ok3.id_kegiatan, 'setelah selesai, sebelum mulai, atau hari lain: boleh');
+});
+
+test('updateKegiatan: tidak bentrok dengan dirinya sendiri, tapi ditolak bila bentrok dengan yang lain', async () => {
+  const { api } = setup();
+  await admin(api);
+  const a = await api.createKegiatan(kegInput({ nama_kegiatan: 'A', waktu_mulai: '08:00', waktu_selesai: '10:00' }));
+  const b = await api.createKegiatan(kegInput({ nama_kegiatan: 'B', waktu_mulai: '11:00', waktu_selesai: '12:00' }));
+  await api.updateKegiatan(a.id_kegiatan, kegInput({ nama_kegiatan: 'A baru', waktu_mulai: '08:30', waktu_selesai: '10:00' }));
+  await assert.rejects(api.updateKegiatan(b.id_kegiatan, kegInput({ nama_kegiatan: 'B', waktu_mulai: '09:00', waktu_selesai: '12:00' })), (e) => e.code === 'validasi' && /A baru/.test(e.fields.waktu_mulai));
 });

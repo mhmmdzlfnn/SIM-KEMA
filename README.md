@@ -28,7 +28,7 @@ npm test
 
 Tombol "Isi akun pengurus/anggota" di halaman login mengisi otomatis.
 
-**Data demo selalu siap diperlihatkan.** Jadwal contoh dibuat relatif terhadap waktu sekarang: ada **dua kegiatan berlangsung yang belum diabsen anggota demo**, beberapa akan datang, dan beberapa selesai. Data dibuat ulang otomatis bila dibuka di hari yang berbeda. Kalau kegiatan sudah habis diabsen atau waktunya lewat, tekan **Reset data demo** (di halaman login, menu Akun/sidebar, atau banner "Mode demo" di Daftar Kegiatan). Reset tidak mengeluarkan Anda dari akun. Pengurus juga bisa membuat kegiatan berlangsung kapan saja lewat Kelola Kegiatan. Semua ini hanya ada di mode tiruan.
+**Data demo selalu siap diperlihatkan.** Jadwal contoh dibuat relatif terhadap waktu sekarang: ada **satu kegiatan berlangsung yang belum diabsen anggota demo**, beberapa akan datang (termasuk besok), dan beberapa selesai. Jadwal kegiatan tidak boleh bentrok, jadi tidak pernah ada dua kegiatan berlangsung bersamaan. Data dibuat ulang otomatis bila dibuka di hari yang berbeda. Kalau kegiatan sudah habis diabsen atau waktunya lewat, tekan **Reset data demo** (di halaman login, menu Akun/sidebar, atau banner "Mode demo" di Daftar Kegiatan). Reset tidak mengeluarkan Anda dari akun. Pengurus juga bisa membuat kegiatan berlangsung kapan saja lewat Kelola Kegiatan. Semua ini hanya ada di mode tiruan.
 
 ## Layar
 

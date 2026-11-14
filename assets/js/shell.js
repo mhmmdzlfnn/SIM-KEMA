@@ -46,12 +46,8 @@
       location.reload();
     };
 
-    const actions = (extra) => h('div', { class: 'foot-actions' },
-      h('button', { class: 'btn btn-text', type: 'button', onclick: () => passwordModal.open() }, 'Ganti kata sandi'),
-      extra,
-      h('button', { class: 'btn btn-text', type: 'button', onclick: () => NS.session.logout() }, 'Keluar'));
-    const resetBtn = typeof NS.api.resetDemo === 'function'
-      ? h('button', { class: 'btn btn-text quiet', type: 'button', onclick: resetDemo }, 'Reset data demo') : null;
+    const hasReset = typeof NS.api.resetDemo === 'function'; // hanya mode tiruan
+    const resetBtn = hasReset ? true : null;
 
     // Sidebar (laptop)
     const side = document.getElementById('shell-nav');
@@ -62,7 +58,12 @@
       h('div', { class: 'sidebar-foot' },
         h('div', { class: 'who' }, user.nama_lengkap),
         h('div', { class: 'who-role' }, ROLE_LABEL[user.role]),
-        actions(resetBtn))
+        h('div', { class: 'foot-links' },
+          h('button', { class: 'foot-link', type: 'button', onclick: () => passwordModal.open() }, 'Ganti kata sandi'),
+          h('button', { class: 'foot-link foot-link--exit', type: 'button', onclick: () => NS.session.logout() }, 'Keluar')),
+        hasReset ? h('div', { class: 'foot-demo' },
+          h('span', { class: 'foot-demo-label' }, 'Mode demo'),
+          h('button', { class: 'foot-link foot-link--quiet', type: 'button', onclick: resetDemo }, 'Reset data demo')) : null)
     );
 
     // Bilah atas + tab bawah (HP)
