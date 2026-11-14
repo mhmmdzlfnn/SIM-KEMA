@@ -56,7 +56,13 @@
     function load() {
       const raw = storage.getItem(DB_KEY);
       if (raw) {
-        try { return JSON.parse(raw); } catch (e) { /* data rusak: seed ulang */ }
+        try {
+          const old = JSON.parse(raw);
+          const valid = old && Array.isArray(old.users) && Array.isArray(old.kegiatan) && Array.isArray(old.kehadiran) && old.seq;
+          // Mode demo: jadwal contoh relatif terhadap "hari ini", jadi data dari hari lain dibuat ulang agar selalu ada kegiatan berlangsung.
+          const basi = seedMode === 'demo' && old && old.demo_day && old.demo_day !== mockData.hariIni(now());
+          if (valid && !basi) return old;
+        } catch (e) { /* data rusak: seed ulang */ }
       }
       const db = mockData.seedData(now(), { minimal: seedMode === 'minimal' });
       storage.setItem(DB_KEY, JSON.stringify(db));
@@ -333,8 +339,7 @@
         save(db);
       },
       async resetDemo() {
-        storage.removeItem(DB_KEY);
-        storage.removeItem(SESSION_KEY);
+        storage.removeItem(DB_KEY); // sesi dipertahankan (id admin=1 dan anggota demo=2 tetap sama)
         load();
       },
     };

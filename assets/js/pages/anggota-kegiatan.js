@@ -44,6 +44,12 @@
         return;
       }
       clear(isi);
+      // Hanya mode tiruan: bila tidak ada kegiatan yang bisa diabsen, tawarkan data demo baru.
+      if (typeof NS.api.resetDemo === 'function' && !res.rows.some((k) => k.status === 'berlangsung' && !k.sudah_absen)) {
+        isi.append(h('div', { class: 'demo-banner' },
+          h('span', null, h('strong', null, 'Mode demo. '), 'Tidak ada kegiatan yang bisa diabsen sekarang.'),
+          h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: async () => { await NS.api.resetDemo(); load(); } }, 'Buat ulang data demo')));
+      }
       GROUPS.forEach(([status, label]) => {
         const rows = res.rows.filter((k) => k.status === status);
         if (!rows.length) return;

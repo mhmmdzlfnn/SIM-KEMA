@@ -296,3 +296,42 @@ test('updateAnggota pada id admin → tidak_ditemukan', async () => {
   const a = await admin(api);
   await rejects(api.updateAnggota(a.id_user, { nama_lengkap: 'X', nim: '1', email: 'x@y.id', password: '' }), 'tidak_ditemukan');
 });
+
+// ---- Mode demo: selalu ada kegiatan untuk diabsen ----
+const demoApi = (t, storage = mem()) => ({ storage, api: createApi({ storage, now: () => t.v, seed: 'demo' }) });
+
+test('data demo memuat dua kegiatan berlangsung yang belum diabsen anggota demo', async () => {
+  for (const [h, m] of [[0, 5], [10, 0], [23, 50]]) {
+    const t = { v: new Date(2026, 10, 14, h, m, 0) };
+    const { api } = demoApi(t);
+    await api.login('2110001', 'anggota123');
+    const live = (await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung');
+    assert.equal(live.length, 2, `jam ${h}:${m}`);
+    assert.ok(live.every((k) => !k.sudah_absen));
+  }
+});
+
+test('data demo dibuat ulang otomatis bila dibuka di hari berbeda', async () => {
+  const t = { v: new Date(2026, 10, 14, 10, 0, 0) };
+  const { api, storage } = demoApi(t);
+  await api.login('admin@simkema.local', 'admin123');
+  await api.createAnggota(anggotaInput(1));
+  assert.equal((await api.listAnggota({})).total, 12 + 1);
+  t.v = new Date(2026, 10, 15, 9, 0, 0);
+  const next = createApi({ storage, now: () => t.v, seed: 'demo' });
+  await next.login('admin@simkema.local', 'admin123');
+  assert.equal((await next.listAnggota({})).total, 12, 'data hari lalu diganti data contoh baru');
+  assert.equal((await next.dashboard()).berlangsung.length, 2);
+});
+
+test('resetDemo mengembalikan data contoh tanpa mengeluarkan pengguna', async () => {
+  const t = { v: new Date(2026, 10, 14, 10, 0, 0) };
+  const { api } = demoApi(t);
+  await api.login('2110001', 'anggota123');
+  const live = (await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung');
+  for (const k of live) await api.absen(k.id_kegiatan);
+  assert.ok((await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung').every((k) => k.sudah_absen));
+  await api.resetDemo();
+  assert.equal((await api.me()).nim, '2110001', 'tetap masuk');
+  assert.ok((await api.listKegiatan({})).rows.filter((k) => k.status === 'berlangsung').every((k) => !k.sudah_absen), 'bisa diabsen lagi');
+});

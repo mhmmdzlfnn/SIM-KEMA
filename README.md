@@ -26,7 +26,9 @@ npm test
 | Pengurus (admin) | `admin@simkema.local` | `admin123` |
 | Anggota | NIM `2110001` (atau emailnya) | `anggota123` |
 
-Tombol "Isi akun pengurus/anggota" di halaman login mengisi otomatis. Admin punya tombol **Reset data demo** di sidebar untuk mengembalikan data contoh (jadwal contoh dibuat relatif terhadap waktu sekarang: ada kegiatan berlangsung, akan datang, dan selesai).
+Tombol "Isi akun pengurus/anggota" di halaman login mengisi otomatis.
+
+**Data demo selalu siap diperlihatkan.** Jadwal contoh dibuat relatif terhadap waktu sekarang: ada **dua kegiatan berlangsung yang belum diabsen anggota demo**, beberapa akan datang, dan beberapa selesai. Data dibuat ulang otomatis bila dibuka di hari yang berbeda. Kalau kegiatan sudah habis diabsen atau waktunya lewat, tekan **Reset data demo** (di halaman login, menu Akun/sidebar, atau banner "Mode demo" di Daftar Kegiatan). Reset tidak mengeluarkan Anda dari akun. Pengurus juga bisa membuat kegiatan berlangsung kapan saja lewat Kelola Kegiatan. Semua ini hanya ada di mode tiruan.
 
 ## Layar
 

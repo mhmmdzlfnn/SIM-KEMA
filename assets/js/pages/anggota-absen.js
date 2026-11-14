@@ -110,7 +110,12 @@
       if (!pick) {
         NS.ui.done(isi);
         NS.ui.empty(isi, { title: 'Tidak ada kegiatan yang sedang berlangsung', text: 'Absensi hanya bisa dilakukan selama kegiatan berlangsung. Lihat jadwal kegiatan berikutnya.',
-          action: h('a', { class: 'btn btn-primary', href: 'anggota-kegiatan.html' }, 'Lihat daftar kegiatan') });
+          action: h('div', { style: 'display:flex;gap:12px;justify-content:center;flex-wrap:wrap' },
+            h('a', { class: 'btn btn-primary', href: 'anggota-kegiatan.html' }, 'Lihat daftar kegiatan'),
+            // Hanya mode tiruan
+            typeof NS.api.resetDemo === 'function'
+              ? h('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => { await NS.api.resetDemo(); history.replaceState(null, '', 'anggota-absen.html'); init(); } }, 'Buat ulang data demo')
+              : null) });
         return;
       }
       history.replaceState(null, '', `?id=${pick.id_kegiatan}`);

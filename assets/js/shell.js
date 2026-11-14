@@ -40,17 +40,17 @@
     });
 
     const resetDemo = async () => {
-      const ok = await NS.ui.confirm({ title: 'Reset data demo?', message: 'Semua data kembali ke contoh awal dan Anda akan keluar. Perubahan yang sudah dibuat hilang.', confirmLabel: 'Reset data' });
+      const ok = await NS.ui.confirm({ title: 'Reset data demo?', message: 'Semua data kembali ke contoh awal (jadwal dibuat relatif terhadap sekarang). Perubahan yang sudah dibuat hilang; Anda tetap masuk.', confirmLabel: 'Reset data' });
       if (!ok) return;
       await NS.api.resetDemo();
-      location.replace('index.html');
+      location.reload();
     };
 
     const actions = (extra) => h('div', { class: 'foot-actions' },
       h('button', { class: 'btn btn-text', type: 'button', onclick: () => passwordModal.open() }, 'Ganti kata sandi'),
       extra,
       h('button', { class: 'btn btn-text', type: 'button', onclick: () => NS.session.logout() }, 'Keluar'));
-    const resetBtn = typeof NS.api.resetDemo === 'function' && user.role === 'admin'
+    const resetBtn = typeof NS.api.resetDemo === 'function'
       ? h('button', { class: 'btn btn-text quiet', type: 'button', onclick: resetDemo }, 'Reset data demo') : null;
 
     // Sidebar (laptop)

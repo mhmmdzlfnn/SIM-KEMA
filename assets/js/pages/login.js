@@ -29,6 +29,14 @@
     }
   });
 
+  // Hanya mode tiruan: kembalikan data contoh (jadwal dibuat relatif terhadap sekarang).
+  const resetBtn = document.getElementById('btn-reset-demo');
+  if (typeof NS.api.resetDemo !== 'function') resetBtn.hidden = true;
+  resetBtn.addEventListener('click', async () => {
+    await NS.api.resetDemo();
+    NS.ui.toast('Data demo dikembalikan ke contoh awal.');
+  });
+
   // Hanya mode tiruan: isi otomatis akun demo.
   document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => {
     const [id, pw] = b.dataset.demo.split('|');
