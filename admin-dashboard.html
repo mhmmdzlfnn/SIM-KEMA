@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard · SIM-KEMA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <title>Dashboard · SIM-KEMA</title>
 </head>
 <body hidden>
   <div class="app">
@@ -21,12 +22,16 @@
           <h1>Dashboard</h1>
           <p id="hari-ini"></p>
         </div>
+        <div class="page-actions">
+          <a class="btn btn-primary" href="admin-kegiatan.html" id="btn-quick-keg">Kelola kegiatan</a>
+        </div>
       </div>
       <div id="stats"></div>
+      <div id="bento"></div>
       <section class="panel" aria-labelledby="terbaru-judul">
         <div class="panel-head">
           <h2 id="terbaru-judul">Kegiatan terbaru</h2>
-          <a href="admin-kegiatan.html">Kelola kegiatan</a>
+          <a href="admin-kegiatan.html">Lihat semua</a>
         </div>
         <div id="terbaru"></div>
       </section>
@@ -34,11 +39,11 @@
   </div>
   <noscript><style>body[hidden]{display:block!important}</style><p style="padding:16px">Halaman ini membutuhkan JavaScript.</p></noscript>
 
-  <script src="assets/js/mock-data.js"></script>
-  <script src="assets/js/api.js"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/session.js"></script>
-  <script src="assets/js/shell.js"></script>
-  <script src="assets/js/pages/admin-dashboard.js"></script>
+  <script src="js/data/dummy.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/session.js"></script>
+  <script src="js/utils/layout.js"></script>
+  <script src="js/pages/admin-dashboard.js"></script>
 </body>
 </html>

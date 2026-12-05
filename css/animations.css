@@ -1,0 +1,82 @@
+/* Keyframes dan utilitas animasi antarmuka */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(18px) scale(0.96); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to { opacity: 0; transform: translateX(18px) scale(0.96); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  85% { transform: translateX(2px); }
+}
+
+@keyframes checkDraw {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes floatSubtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.anim-enter { animation: fadeUp 0.4s var(--ease-out) both; }
+
+.anim-stagger > * {
+  animation: fadeUp 0.42s var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 10) * 42ms);
+}
+.anim-stagger > *:nth-child(1) { --i: 0; }
+.anim-stagger > *:nth-child(2) { --i: 1; }
+.anim-stagger > *:nth-child(3) { --i: 2; }
+.anim-stagger > *:nth-child(4) { --i: 3; }
+.anim-stagger > *:nth-child(5) { --i: 4; }
+.anim-stagger > *:nth-child(6) { --i: 5; }
+.anim-stagger > *:nth-child(7) { --i: 6; }
+.anim-stagger > *:nth-child(8) { --i: 7; }
+.anim-stagger > *:nth-child(9) { --i: 8; }
+.anim-stagger > *:nth-child(10) { --i: 9; }
+
+.is-shaking { animation: shake 0.34s var(--ease-std); }
+
+.check-draw path {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 0;
+  animation: checkDraw 0.45s var(--ease-out) 0.08s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

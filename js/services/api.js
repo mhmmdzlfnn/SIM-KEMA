@@ -1,13 +1,11 @@
 /*
- * SimKema.api — satu-satunya pintu akses data untuk semua halaman.
- *
- * SEKARANG: implementasi TIRUAN di localStorage (menegakkan aturan bisnis yang sama dengan backend).
- * NANTI: ganti isi file ini dengan implementasi fetch ke backend. Nama metode, bentuk hasil, dan
- * ApiError harus sama — lihat file kontrak API (api-contract.md) yang diberikan pemilik proyek. Halaman tidak perlu diubah.
+ * Service API SIM-KEMA (SimKema.api).
+ * Saat ini menggunakan localStorage sebagai penyimpanan lokal.
+ * Saat backend siap, ganti implementasi fungsi di bawah ke fetch() sesuai docs/api-contract.md.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./mock-data.js'));
+    module.exports = factory(require('../data/dummy.js'));
   } else {
     root.SimKema = root.SimKema || {};
     const lib = factory(root.SimKema.mockData);
@@ -27,7 +25,7 @@
 })(typeof self !== 'undefined' ? self : this, function (mockData) {
   const DB_KEY = 'simkema.db';
   const SESSION_KEY = 'simkema.session';
-  const DB_VERSION = 3; // naikkan bila bentuk data berubah; data tiruan lama di browser dibuat ulang otomatis
+  const DB_VERSION = 3;
   const PER_PAGE = 20;
   const USERNAME_RE = /^[a-z0-9._-]{3,30}$/;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kelola Anggota · SIM-KEMA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <title>Kelola Anggota · SIM-KEMA</title>
 </head>
 <body hidden>
   <div class="app">
@@ -19,14 +20,16 @@
       <div class="page-head">
         <div>
           <h1>Kelola Anggota</h1>
-          <p>Akun anggota organisasi. Anggota masuk dengan nama pengguna atau email.</p>
+          <p>Daftar akun anggota aktif yang dapat masuk dan melakukan absensi.</p>
         </div>
         <button class="btn btn-primary" type="button" id="btn-tambah">Tambah anggota</button>
       </div>
       <div class="toolbar">
         <div class="search">
+          <span class="search-icon" id="search-icon" aria-hidden="true"></span>
           <label class="sr-only" for="cari">Cari anggota</label>
           <input id="cari" type="search" placeholder="Cari nama, NIM, atau nama pengguna" autocomplete="off">
+          <button class="search-clear" type="button" id="cari-clear" aria-label="Bersihkan pencarian" hidden>×</button>
         </div>
       </div>
       <div id="daftar"></div>
@@ -35,11 +38,11 @@
   </div>
   <noscript><style>body[hidden]{display:block!important}</style><p style="padding:16px">Halaman ini membutuhkan JavaScript.</p></noscript>
 
-  <script src="assets/js/mock-data.js"></script>
-  <script src="assets/js/api.js"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/session.js"></script>
-  <script src="assets/js/shell.js"></script>
-  <script src="assets/js/pages/admin-anggota.js"></script>
+  <script src="js/data/dummy.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/session.js"></script>
+  <script src="js/utils/layout.js"></script>
+  <script src="js/pages/admin-anggota.js"></script>
 </body>
 </html>

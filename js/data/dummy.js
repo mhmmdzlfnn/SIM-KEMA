@@ -1,8 +1,4 @@
-/*
- * Data contoh untuk mode tiruan (SimKema.api).
- * HAPUS file ini saat backend sungguhan terhubung.
- * Kata sandi di sini sengaja teks biasa karena hanya tiruan — backend WAJIB menyimpan hash (bcrypt/argon2).
- */
+/* Data contoh lokal untuk pengujian frontend (hapus saat terhubung ke backend). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else {
@@ -43,8 +39,7 @@
     db.seq.user = users.length;
 
     const nowMin = now.getHours() * 60 + now.getMinutes();
-    // Satu kegiatan berlangsung yang belum diabsen anggota demo (id 2), supaya fitur absen selalu bisa diperlihatkan.
-    // Jadwal tidak boleh bentrok, jadi kegiatan lain sehari yang sama tidak dibuat.
+    // Kegiatan berlangsung hari ini agar fitur absensi langsung bisa diuji.
     const m1 = Math.max(0, nowMin - 30);
     const s1 = Math.min(1439, nowMin + 180);
     const kegiatan = [

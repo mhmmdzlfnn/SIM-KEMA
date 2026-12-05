@@ -1,0 +1,61 @@
+/* Variabel warna, tipografi, spasi, dan transisi */
+:root {
+  --brand: #8c1d2e;
+  --brand-hover: #6e1422;
+  --brand-deep: #55101b;
+  --brand-soft: #fdf2f4;
+  --brand-border: #f0ccd2;
+  --brand-ring: rgba(140, 29, 46, 0.16);
+
+  --bg: #f6f4f0;
+  --bg-subtle: #eeeae3;
+  --surface: #ffffff;
+  --surface-alt: #faf9f6;
+
+  --ink: #1a1715;
+  --ink-secondary: #3f3a35;
+  --muted: #6c645c;
+  --line: #e7e2da;
+  --line-strong: #d3cbc0;
+  --row-hover: #fbfaf8;
+
+  --ok: #157347;
+  --ok-soft: #e8f6ef;
+  --ok-border: #bce3cf;
+
+  --warn: #9a5b08;
+  --warn-soft: #fef6e4;
+  --warn-border: #f5db9f;
+
+  --danger: #b42318;
+  --danger-hover: #8f1b12;
+  --danger-soft: #fdeceb;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 44px;
+  --s8: 64px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(26, 23, 21, 0.04);
+  --shadow-sm: 0 2px 8px rgba(26, 23, 21, 0.05), 0 1px 2px rgba(26, 23, 21, 0.03);
+  --shadow-md: 0 10px 28px rgba(26, 23, 21, 0.08), 0 2px 6px rgba(26, 23, 21, 0.04);
+  --shadow-lg: 0 24px 56px rgba(26, 23, 21, 0.18), 0 4px 12px rgba(26, 23, 21, 0.08);
+
+  --sidebar-w: 264px;
+  --tabbar-h: 66px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-std: cubic-bezier(0.25, 0.8, 0.25, 1);
+}

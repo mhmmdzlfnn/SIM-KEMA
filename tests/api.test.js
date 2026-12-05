@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createApi } = require('../assets/js/api.js');
+const { createApi } = require('../js/services/api.js');
 
 function mem() {
   const m = new Map();

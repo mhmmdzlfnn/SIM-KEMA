@@ -3,24 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Masuk · SIM-KEMA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <title>Masuk · SIM-KEMA</title>
 </head>
 <body>
   <main class="signin">
     <section class="signin-main">
-      <div class="signin-logo">SIM-KEMA</div>
+      <div class="signin-brand">
+        <div class="brand-mark" aria-hidden="true">SK</div>
+        <span class="signin-brand-text">SIM-KEMA</span>
+      </div>
 
       <div class="signin-body">
-        <form class="signin-form" id="login-form" novalidate>
-          <h1>Masuk</h1>
-          <p class="lead">Gunakan nama pengguna atau email yang sudah didaftarkan pengurus organisasi.</p>
+        <form class="signin-form anim-enter" id="login-form" novalidate>
+          <h1>Masuk ke akun</h1>
+          <p class="lead">Gunakan nama pengguna atau email yang terdaftar di organisasi.</p>
 
           <div class="field">
             <label for="identifier">Nama pengguna atau email</label>
@@ -28,77 +32,102 @@
           </div>
           <div class="field">
             <label for="password">Kata sandi</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Kata sandi Anda" required>
+            <div class="input-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+              <button class="input-toggle" type="button" id="toggle-pw" aria-label="Tampilkan kata sandi" aria-pressed="false"></button>
+            </div>
           </div>
+
           <p class="form-error" id="login-error" role="alert" hidden></p>
           <button class="btn btn-primary" type="submit">Masuk</button>
-          <p class="signin-help">Belum bisa masuk atau lupa kata sandi? Hubungi pengurus organisasi.</p>
+          <p class="signin-help">Belum punya akun atau lupa kata sandi? Hubungi pengurus organisasi.</p>
 
-          <!-- Hanya mode tiruan: hapus blok ini saat backend terhubung. -->
-          <div class="demo-note">
-            <strong>Akun demo</strong> — data tersimpan di browser ini saja.
+          <div class="demo-box">
+            <div class="demo-box-head">
+              <span><strong>Akun demo</strong> · data tersimpan di browser</span>
+              <button class="btn btn-text" type="button" id="btn-reset-demo">Reset data</button>
+            </div>
             <div class="demo-actions">
-              <button class="btn btn-ghost btn-sm" type="button" data-demo="admin@simkema.local|admin123">Isi akun pengurus</button>
-              <button class="btn btn-ghost btn-sm" type="button" data-demo="rafi|anggota123">Isi akun anggota</button>
-              <button class="btn btn-text" type="button" id="btn-reset-demo">Reset data demo</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-demo="admin@simkema.local|admin123">Akun Pengurus</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-demo="rafi|anggota123">Akun Anggota</button>
             </div>
           </div>
         </form>
       </div>
 
-      <footer class="signin-foot">© 2026 SIM-KEMA · Tugas Besar Sistem Informasi</footer>
+      <footer class="signin-foot">© 2026 SIM-KEMA · Telkom University Jakarta</footer>
     </section>
 
     <aside class="signin-panel" aria-label="Tentang SIM-KEMA">
-      <div>
-        <h2>Hadir tercatat, kegiatan terkelola.</h2>
-        <p class="sub">Lihat jadwal kegiatan, absen selama kegiatan berlangsung, dan pantau riwayat kehadiran Anda di satu tempat.</p>
+      <div class="signin-badge">
+        <span>Organisasi Mahasiswa · Telkom University Jakarta</span>
       </div>
 
-      <!-- Ilustrasi: lembar daftar hadir. Hiasan, jadi disembunyikan dari pembaca layar. -->
-      <svg class="signin-art" viewBox="0 0 330 316" role="img" aria-hidden="true" style="font-family: var(--font)">
-        <rect x="52" y="14" width="250" height="284" rx="10" fill="#fff" opacity="0.2" transform="rotate(5 177 156)"/>
-        <g transform="rotate(-3 153 170)">
-          <rect x="22" y="22" width="262" height="276" rx="10" fill="#fff"/>
-          <text x="44" y="62" font-size="16" font-weight="800" fill="#1b1d22">Daftar Hadir</text>
-          <text x="44" y="80" font-size="11.5" fill="#5b616d">Kegiatan hari ini</text>
-          <line x1="44" y1="94" x2="262" y2="94" stroke="#e0e3e9"/>
+      <div class="signin-copy anim-stagger">
+        <h2>Hadir tercatat, kegiatan terkelola.</h2>
+        <p class="sub">Kelola jadwal organisasi, catat kehadiran secara digital selama sesi berlangsung, dan pantau rekapitulasi partisipasi dari satu tempat.</p>
 
-          <rect x="34" y="134" width="240" height="32" rx="4" fill="#f8ecee"/>
+        <div class="preview-card" aria-hidden="true">
+          <div class="preview-head">
+            <div>
+              <div class="preview-title">Rapat Koordinasi Pengurus</div>
+              <div class="preview-sub">Kehadiran anggota hari ini</div>
+            </div>
+            <span class="preview-pill">Berlangsung</span>
+          </div>
+          <div class="preview-list">
+            <div class="preview-row">
+              <div class="preview-row-user">
+                <span class="preview-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span>Salsabila Putri Ananda</span>
+              </div>
+              <span class="preview-time">13.02 WIB</span>
+            </div>
+            <div class="preview-row">
+              <div class="preview-row-user">
+                <span class="preview-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span>Muhammad Rizky Fadillah</span>
+              </div>
+              <span class="preview-time">13.05 WIB</span>
+            </div>
+            <div class="preview-row">
+              <div class="preview-row-user">
+                <span class="preview-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span>Nadia Aulia Rahma</span>
+              </div>
+              <span class="preview-time">13.08 WIB</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-          <rect x="44" y="108" width="18" height="18" rx="3" fill="#7a1e2c"/>
-          <path d="M48 117 L52 121 L59 113" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="74" y="113" width="118" height="8" rx="4" fill="#e0e3e9"/>
-          <text x="262" y="122" font-size="11.5" fill="#5b616d" text-anchor="end">12.22</text>
-
-          <rect x="44" y="140" width="18" height="18" rx="3" fill="#7a1e2c"/>
-          <path d="M48 149 L52 153 L59 145" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="74" y="145" width="96" height="8" rx="4" fill="#e0e3e9"/>
-          <text x="262" y="154" font-size="11.5" fill="#7a1e2c" font-weight="700" text-anchor="end">12.25</text>
-
-          <rect x="44" y="172" width="18" height="18" rx="3" fill="#7a1e2c"/>
-          <path d="M48 181 L52 185 L59 177" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="74" y="177" width="132" height="8" rx="4" fill="#e0e3e9"/>
-          <text x="262" y="186" font-size="11.5" fill="#5b616d" text-anchor="end">12.31</text>
-
-          <rect x="45" y="204" width="16" height="16" rx="3" fill="none" stroke="#c6cbd5" stroke-width="1.5"/>
-          <rect x="74" y="209" width="108" height="8" rx="4" fill="#e0e3e9"/>
-          <text x="262" y="218" font-size="11.5" fill="#5b616d" text-anchor="end">—</text>
-
-          <rect x="44" y="244" width="218" height="38" rx="4" fill="#7a1e2c"/>
-          <text x="153" y="268" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Absen Sekarang</text>
-        </g>
-      </svg>
-
-      <p class="tag">Organisasi Mahasiswa<small>Telkom University Jakarta</small></p>
+      <div class="signin-points">
+        <div class="signin-point">
+          <strong>Jadwal terpusat</strong>
+          <span>Semua agenda tampil rapi.</span>
+        </div>
+        <div class="signin-point">
+          <strong>Validasi otomatis</strong>
+          <span>Anti absensi ganda &amp; luar jam.</span>
+        </div>
+        <div class="signin-point">
+          <strong>Rekap instan</strong>
+          <span>Siap unduh ke format CSV.</span>
+        </div>
+      </div>
     </aside>
   </main>
-  <noscript><p style="padding:16px">Halaman ini membutuhkan JavaScript.</p></noscript>
 
-  <script src="assets/js/mock-data.js"></script>
-  <script src="assets/js/api.js"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/session.js"></script>
-  <script src="assets/js/pages/login.js"></script>
+  <script src="js/data/dummy.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/session.js"></script>
+  <script src="js/pages/login.js"></script>
 </body>
 </html>

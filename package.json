@@ -1,8 +1,8 @@
 {
-  "name": "sim-kema-frontend",
+  "name": "sim-kema",
   "version": "1.0.0",
   "private": true,
-  "description": "SIM-KEMA — frontend statis dengan data tiruan",
+  "description": "Sistem Informasi Manajemen Kehadiran dan Kegiatan Organisasi Mahasiswa",
   "scripts": {
     "test": "node --test"
   }
