@@ -4,6 +4,10 @@ Sistem Informasi Manajemen Kehadiran dan Kegiatan Organisasi Mahasiswa (Telkom U
 
 Proyek ini berisi frontend statis (HTML, CSS, dan JavaScript tanpa build step) yang mencakup 8 halaman untuk peran **Pengurus (Admin)** dan **Anggota**, lengkap dengan penyimpanan lokal (`localStorage`) untuk simulasi demo sebelum terhubung ke backend.
 
+## Demo Online
+
+Pratinjau langsung tersedia di: https://mhmmdzlfnn.github.io/SIM-KEMA/
+
 ## Cara Menjalankan
 
 Jalankan server statis lokal dari folder proyek:
