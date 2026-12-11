@@ -40,17 +40,18 @@
     if (animateTo != null) {
       NS.ui.animateNumber(valEl, animateTo, { suffix: (opts && opts.suffix) || '' });
     }
+    const tone = (opts && opts.tone) || 'brand';
     return h(
       'div',
-      { class: 'stat' },
+      { class: `stat stat--${tone}` },
+      h('div', { class: `stat-icon stat-icon--${tone}` }, icon((opts && opts.icon) || 'users')),
       h(
         'div',
-        { class: 'stat-top' },
+        { class: 'stat-body' },
         h('div', { class: 'label' }, label),
-        h('div', { class: `stat-icon${opts && opts.tone ? ` stat-icon--${opts.tone}` : ''}` }, icon((opts && opts.icon) || 'users'))
-      ),
-      valEl,
-      h('div', { class: 'note' }, (opts && opts.note) || '')
+        valEl,
+        h('div', { class: 'note' }, (opts && opts.note) || '')
+      )
     );
   }
 
@@ -154,7 +155,7 @@
           { class: 'stats stats--3 anim-stagger' },
           statCard('Hadir', String(hadirCount), hadirCount, { icon: 'checkCircle', tone: 'ok', note: `${pct}% dari ${total} anggota` }),
           statCard('Belum hadir', String(belumCount), belumCount, { icon: 'clock', tone: 'warn', note: 'Belum mencatat kehadiran' }),
-          statCard('Total anggota', String(total), total, { icon: 'users', tone: 'brand', note: 'Anggota aktif terdaftar' })
+          statCard('Total anggota', String(total), total, { icon: 'users', tone: 'blue', note: 'Anggota aktif terdaftar' })
         ),
         h('div', { class: 'split' }, hadirPanel, belumPanel)
       );

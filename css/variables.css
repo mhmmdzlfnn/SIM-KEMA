@@ -1,35 +1,48 @@
-/* Variabel warna, tipografi, spasi, dan transisi */
+/* Variabel desain SIM-KEMA (palet kertas hangat, tinta arang & merah Telkom) */
 :root {
-  --brand: #8c1d2e;
-  --brand-hover: #6e1422;
-  --brand-deep: #55101b;
-  --brand-soft: #fdf2f4;
-  --brand-border: #f0ccd2;
-  --brand-ring: rgba(140, 29, 46, 0.16);
+  --brand: #a31c24;
+  --brand-hover: #85141b;
+  --brand-deep: #620d13;
+  --brand-soft: #f9eeef;
+  --brand-border: #e9c9cc;
+  --brand-ring: rgba(163, 28, 36, 0.15);
 
-  --bg: #f6f4f0;
-  --bg-subtle: #eeeae3;
+  --blue: #2f5578;
+  --blue-soft: #eef3f7;
+  --blue-border: #ccd9e6;
+
+  --ok: #246144;
+  --ok-soft: #edf5f0;
+  --ok-border: #c5dfd0;
+
+  --warn: #945814;
+  --warn-soft: #faf3e8;
+  --warn-border: #e8d3b3;
+
+  --danger: #b92b27;
+  --danger-hover: #96201d;
+  --danger-soft: #fbeeed;
+
+  --bg: #f5f3ef;
+  --bg-subtle: #ebe7df;
   --surface: #ffffff;
-  --surface-alt: #faf9f6;
+  --surface-alt: #faf8f5;
+  --showcase-bg: #f0ece5;
 
-  --ink: #1a1715;
-  --ink-secondary: #3f3a35;
-  --muted: #6c645c;
-  --line: #e7e2da;
-  --line-strong: #d3cbc0;
-  --row-hover: #fbfaf8;
+  --sidebar-bg: #1c1a18;
+  --sidebar-hover: #292623;
+  --sidebar-active: #302b27;
+  --sidebar-border: #2c2926;
+  --sidebar-text: #d6d1ca;
+  --sidebar-muted: #928b82;
+  --sidebar-accent: #e09195;
 
-  --ok: #157347;
-  --ok-soft: #e8f6ef;
-  --ok-border: #bce3cf;
-
-  --warn: #9a5b08;
-  --warn-soft: #fef6e4;
-  --warn-border: #f5db9f;
-
-  --danger: #b42318;
-  --danger-hover: #8f1b12;
-  --danger-soft: #fdeceb;
+  --ink: #1a1816;
+  --ink-secondary: #433f3b;
+  --muted: #706a62;
+  --line: #e4dfd7;
+  --line-strong: #cfc8be;
+  --row-hover: #faf8f4;
 
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -40,22 +53,72 @@
   --s4: 16px;
   --s5: 24px;
   --s6: 32px;
-  --s7: 44px;
-  --s8: 64px;
+  --s7: 40px;
 
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-pill: 999px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
 
-  --shadow-xs: 0 1px 2px rgba(26, 23, 21, 0.04);
-  --shadow-sm: 0 2px 8px rgba(26, 23, 21, 0.05), 0 1px 2px rgba(26, 23, 21, 0.03);
-  --shadow-md: 0 10px 28px rgba(26, 23, 21, 0.08), 0 2px 6px rgba(26, 23, 21, 0.04);
-  --shadow-lg: 0 24px 56px rgba(26, 23, 21, 0.18), 0 4px 12px rgba(26, 23, 21, 0.08);
+  --shadow-xs: 0 1px 2px rgba(26, 24, 22, 0.04);
+  --shadow-sm: 0 2px 6px rgba(26, 24, 22, 0.05), 0 1px 2px rgba(26, 24, 22, 0.03);
+  --shadow-md: 0 8px 22px rgba(26, 24, 22, 0.08), 0 2px 5px rgba(26, 24, 22, 0.04);
+  --shadow-lg: 0 18px 42px rgba(26, 24, 22, 0.14);
 
-  --sidebar-w: 264px;
-  --tabbar-h: 66px;
+  --sidebar-w: 252px;
+  --sidebar-mini: 72px;
+  --topbar-h: 62px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-std: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+:root[data-theme='dark'] {
+  --brand: #cf464d;
+  --brand-hover: #de5a60;
+  --brand-deep: #962229;
+  --brand-soft: rgba(207, 70, 77, 0.14);
+  --brand-border: rgba(207, 70, 77, 0.32);
+  --brand-ring: rgba(207, 70, 77, 0.24);
+
+  --blue: #7aa3c8;
+  --blue-soft: rgba(122, 163, 200, 0.14);
+  --blue-border: rgba(122, 163, 200, 0.28);
+
+  --ok: #5ea37e;
+  --ok-soft: rgba(94, 163, 126, 0.14);
+  --ok-border: rgba(94, 163, 126, 0.28);
+
+  --warn: #d49b4b;
+  --warn-soft: rgba(212, 155, 75, 0.14);
+  --warn-border: rgba(212, 155, 75, 0.28);
+
+  --danger: #dc6864;
+  --danger-hover: #c9524e;
+  --danger-soft: rgba(220, 104, 100, 0.14);
+
+  --bg: #141311;
+  --bg-subtle: #211f1c;
+  --surface: #1b1917;
+  --surface-alt: #24211e;
+  --showcase-bg: #201d1a;
+
+  --sidebar-bg: #11100f;
+  --sidebar-hover: #1e1c19;
+  --sidebar-active: #292522;
+  --sidebar-border: #282522;
+  --sidebar-text: #d6d1ca;
+  --sidebar-muted: #8e877e;
+  --sidebar-accent: #e08d91;
+
+  --ink: #f3f0eb;
+  --ink-secondary: #cbc5bc;
+  --muted: #938c82;
+  --line: #2d2926;
+  --line-strong: #3e3934;
+  --row-hover: #22201d;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.5);
 }

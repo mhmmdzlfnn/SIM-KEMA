@@ -25,21 +25,21 @@
     if (opts.progress != null) {
       const fill = h('div', { class: 'progress-fill progress-fill--ok' });
       NS.ui.animateBar(fill, opts.progress);
-      bar = h('div', { class: 'progress', style: 'margin-top:10px' }, fill);
+      bar = h('div', { class: 'progress', style: 'margin-top:8px' }, fill);
     }
 
     return h(
       'div',
-      { class: `stat${opts.accent ? ' stat--accent' : ''}` },
+      { class: `stat stat--${opts.tone || 'brand'}` },
+      h('div', { class: `stat-icon stat-icon--${opts.tone || 'brand'}` }, icon(opts.icon)),
       h(
         'div',
-        { class: 'stat-top' },
+        { class: 'stat-body' },
         h('div', { class: 'label' }, opts.label),
-        h('div', { class: `stat-icon${opts.tone ? ` stat-icon--${opts.tone}` : ''}` }, icon(opts.icon))
-      ),
-      valEl,
-      h('div', { class: 'note' }, opts.note),
-      bar
+        valEl,
+        h('div', { class: 'note' }, opts.note),
+        bar
+      )
     );
   }
 
@@ -90,7 +90,7 @@
       requestAnimationFrame(() => {
         setTimeout(() => {
           bar.style.height = `${Math.max(pct, 6)}%`;
-        }, 60 + idx * 55);
+        }, 50 + idx * 50);
       });
 
       const shortDate = NS.ui.formatTanggal(k.tanggal).replace(/^[A-Za-z]+,\s*/, '').replace(/\s\d{4}$/, '');
@@ -121,66 +121,62 @@
     return panel;
   }
 
-  function buildSideStack(live) {
-    let topCard;
+  function buildTimelinePanel(live, rows) {
+    const body = h('div', { class: 'panel-body' });
+
     if (live.length) {
       const cur = live[0];
       const pct = cur.jumlah_anggota ? Math.round((cur.jumlah_hadir / cur.jumlah_anggota) * 100) : 0;
       const fill = h('div', { class: 'progress-fill' });
       NS.ui.animateBar(fill, pct);
 
-      topCard = h(
-        'section',
-        { class: 'live-card' },
-        NS.ui.statusBadge('berlangsung'),
-        h('div', { class: 'live-card-title' }, cur.nama_kegiatan),
-        h('div', { class: 'live-card-meta num' }, `${NS.ui.periode(cur)} WIB · ${cur.jumlah_hadir} dari ${cur.jumlah_anggota} anggota hadir`),
-        h('div', { class: 'progress', style: 'margin-top:12px' }, fill),
+      body.append(
         h(
           'div',
-          { class: 'live-card-foot' },
-          h('span', { class: 'muted num', style: 'font-size:12.5px;font-weight:600' }, `${pct}% tercatat`),
+          { class: 'live-box' },
           h(
-            'a',
-            { class: 'btn btn-primary btn-sm', href: `admin-rekap.html?kegiatan=${cur.id_kegiatan}` },
-            h('span', null, 'Pantau rekap'),
-            icon('arrowRight', 'icon-arrow')
-          )
+            'div',
+            { class: 'live-box-head' },
+            NS.ui.statusBadge('berlangsung'),
+            h('a', { class: 'btn btn-primary btn-sm', href: `admin-rekap.html?kegiatan=${cur.id_kegiatan}` }, 'Pantau rekap')
+          ),
+          h('div', { class: 'live-box-title' }, cur.nama_kegiatan),
+          h('div', { class: 'live-box-meta num' }, `${NS.ui.periode(cur)} WIB · ${cur.jumlah_hadir}/${cur.jumlah_anggota} hadir (${pct}%)`),
+          h('div', { class: 'progress', style: 'margin-top:10px' }, fill)
         )
-      );
-    } else {
-      topCard = h(
-        'section',
-        { class: 'panel panel-body' },
-        NS.ui.statusBadge('selesai'),
-        h('div', { class: 'live-card-title' }, 'Tidak ada sesi aktif'),
-        h('div', { class: 'live-card-meta' }, 'Buat jadwal baru bila ada rapat atau kegiatan hari ini.')
       );
     }
 
-    const quick = h(
-      'section',
-      { class: 'panel quick-actions' },
-      h('h3', null, 'Aksi cepat'),
-      h(
-        'div',
-        { class: 'quick-list' },
+    const upcoming = rows.filter((k) => k.status === 'akan_datang').slice(0, 3);
+    const list = h('div', { class: 'timeline-list' });
+    upcoming.forEach((k) => {
+      list.append(
         h(
-          'a',
-          { class: 'quick-item', href: 'admin-anggota.html' },
-          h('span', { class: 'quick-item-left' }, icon('users'), h('span', null, 'Kelola akun anggota')),
-          icon('arrowRight')
-        ),
-        h(
-          'a',
-          { class: 'quick-item', href: 'admin-rekap.html' },
-          h('span', { class: 'quick-item-left' }, icon('clipboard'), h('span', null, 'Rekap & cetak laporan')),
-          icon('arrowRight')
+          'div',
+          { class: 'timeline-item' },
+          h('div', { class: 'timeline-marker timeline-marker--warn' }, icon('calendar')),
+          h(
+            'div',
+            { class: 'timeline-body' },
+            h('div', { class: 'timeline-title' }, k.nama_kegiatan),
+            h('div', { class: 'timeline-meta num' }, `${NS.ui.formatTanggal(k.tanggal)} · ${NS.ui.periode(k)} WIB`)
+          )
         )
-      )
-    );
+      );
+    });
 
-    return h('div', { class: 'side-stack' }, topCard, quick);
+    if (!upcoming.length && !live.length) {
+      list.append(h('p', { class: 'muted' }, 'Belum ada agenda mendatang.'));
+    }
+
+    body.append(list);
+
+    return h(
+      'section',
+      { class: 'panel', 'aria-labelledby': 'linimasa-judul' },
+      h('div', { class: 'panel-head' }, h('h2', { id: 'linimasa-judul' }, 'Agenda & sesi aktif'), h('a', { href: 'admin-kegiatan.html' }, 'Semua jadwal')),
+      body
+    );
   }
 
   async function load() {
@@ -200,7 +196,7 @@
             animateTo: d.totalAnggota,
             note: 'Akun anggota aktif',
             icon: 'users',
-            tone: 'brand',
+            tone: 'blue',
           }),
           statCard({
             label: 'Total kegiatan',
@@ -208,6 +204,7 @@
             animateTo: d.totalKegiatan,
             note: 'Semua jadwal terdaftar',
             icon: 'calendar',
+            tone: 'warn',
           }),
           statCard({
             label: 'Rata-rata kehadiran',
@@ -225,13 +222,12 @@
             animateTo: live.length,
             note: live.length ? live[0].nama_kegiatan + (live.length > 1 ? ` +${live.length - 1}` : '') : 'Tidak ada sesi aktif',
             icon: 'activity',
-            tone: live.length ? 'brand' : 'warn',
-            accent: live.length > 0,
+            tone: 'brand',
           })
         )
       );
 
-      clear(bentoEl).append(h('div', { class: 'bento-grid anim-enter' }, buildChartPanel(allKeg.rows), buildSideStack(live)));
+      clear(bentoEl).append(h('div', { class: 'bento-grid anim-enter' }, buildChartPanel(allKeg.rows), buildTimelinePanel(live, allKeg.rows)));
 
       NS.ui.done(terbaruEl);
       if (!d.terbaru.length) {

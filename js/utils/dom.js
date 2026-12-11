@@ -38,6 +38,9 @@
     activity: ['M22 12h-4l-3 9L9 3l-3 9H2'],
     printer: ['M6 9V2h12v7', 'M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2', 'M6 14h12v8H6z'],
     info: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 16v-4', 'M12 8h.01'],
+    menu: ['M3 6h18', 'M3 12h18', 'M3 18h18'],
+    sun: ['M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', 'M12 2v2', 'M12 20v2', 'M4.93 4.93l1.41 1.41', 'M17.66 17.66l1.41 1.41', 'M2 12h2', 'M20 12h2', 'M4.93 19.07l1.41-1.41', 'M17.66 6.34l1.41-1.41'],
+    moon: ['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'],
   };
 
   function icon(name, className) {
@@ -472,7 +475,20 @@
     );
   }
 
+  const THEME_KEY = 'simkema.theme';
+  function getTheme() {
+    try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+  }
+  function setTheme(t) {
+    const mode = t === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', mode);
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    return mode;
+  }
+  setTheme(getTheme());
+
   NS.ui = {
+    getTheme, setTheme,
     icon, avatar, table, esc, h, clear,
     formatTanggal, formatTanggalPanjang, formatWaktu, formatCap, formatJam, formatPersen, periode, parseTanggal,
     statusBadge, animateNumber, animateBar, shake,

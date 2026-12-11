@@ -14,15 +14,18 @@
   <title>Masuk · SIM-KEMA</title>
 </head>
 <body>
-  <main class="signin">
-    <section class="signin-main">
-      <div class="signin-brand">
-        <div class="brand-mark" aria-hidden="true">SK</div>
-        <span class="signin-brand-text">SIM-KEMA</span>
-      </div>
+  <main class="auth-page">
+    <div class="auth-card anim-enter">
+      <section class="auth-left">
+        <div class="auth-top">
+          <div class="auth-brand">
+            <div class="brand-mark" aria-hidden="true">SK</div>
+            <span class="auth-brand-name">SIM-KEMA</span>
+          </div>
+          <button class="icon-btn" type="button" id="btn-theme" aria-label="Ganti tema"></button>
+        </div>
 
-      <div class="signin-body">
-        <form class="signin-form anim-enter" id="login-form" novalidate>
+        <form class="auth-form" id="login-form" novalidate>
           <h1>Masuk ke akun</h1>
           <p class="lead">Gunakan nama pengguna atau email yang terdaftar di organisasi.</p>
 
@@ -40,11 +43,11 @@
 
           <p class="form-error" id="login-error" role="alert" hidden></p>
           <button class="btn btn-primary" type="submit">Masuk</button>
-          <p class="signin-help">Belum punya akun atau lupa kata sandi? Hubungi pengurus organisasi.</p>
+          <p class="auth-help">Belum punya akun atau lupa kata sandi? Hubungi pengurus organisasi.</p>
 
           <div class="demo-box">
             <div class="demo-box-head">
-              <span><strong>Akun demo</strong> · data tersimpan di browser</span>
+              <span><strong>Akun demo</strong> · data lokal browser</span>
               <button class="btn btn-text" type="button" id="btn-reset-demo">Reset data</button>
             </div>
             <div class="demo-actions">
@@ -53,75 +56,73 @@
             </div>
           </div>
         </form>
-      </div>
 
-      <footer class="signin-foot">© 2026 SIM-KEMA · Telkom University Jakarta</footer>
-    </section>
+        <footer class="auth-foot">© 2026 SIM-KEMA · Telkom University Jakarta</footer>
+      </section>
 
-    <aside class="signin-panel" aria-label="Tentang SIM-KEMA">
-      <div class="signin-badge">
-        <span>Organisasi Mahasiswa · Telkom University Jakarta</span>
-      </div>
+      <aside class="auth-right" aria-label="Ringkasan SIM-KEMA">
+        <div class="auth-tag">Organisasi Mahasiswa · Telkom University Jakarta</div>
 
-      <div class="signin-copy anim-stagger">
-        <h2>Hadir tercatat, kegiatan terkelola.</h2>
-        <p class="sub">Kelola jadwal organisasi, catat kehadiran secara digital selama sesi berlangsung, dan pantau rekapitulasi partisipasi dari satu tempat.</p>
+        <div>
+          <h2>Hadir tercatat, kegiatan terkelola.</h2>
+          <p class="sub">Kelola jadwal agenda organisasi, catat absensi digital selama sesi aktif, dan cetak laporan partisipasi dalam satu portal.</p>
 
-        <div class="preview-card" aria-hidden="true">
-          <div class="preview-head">
-            <div>
-              <div class="preview-title">Rapat Koordinasi Pengurus</div>
-              <div class="preview-sub">Kehadiran anggota hari ini</div>
-            </div>
-            <span class="preview-pill">Berlangsung</span>
-          </div>
-          <div class="preview-list">
-            <div class="preview-row">
-              <div class="preview-row-user">
-                <span class="preview-check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
-                </span>
-                <span>Salsabila Putri Ananda</span>
+          <div class="auth-preview" aria-hidden="true">
+            <div class="auth-preview-head">
+              <div>
+                <div class="auth-preview-title">Rapat Koordinasi Pengurus</div>
+                <div class="auth-preview-sub">Kehadiran tercatat hari ini</div>
               </div>
-              <span class="preview-time">13.02 WIB</span>
+              <span class="auth-preview-badge">Berlangsung</span>
             </div>
-            <div class="preview-row">
-              <div class="preview-row-user">
-                <span class="preview-check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
-                </span>
-                <span>Muhammad Rizky Fadillah</span>
+            <div class="auth-preview-list">
+              <div class="auth-preview-row">
+                <div class="auth-preview-user">
+                  <span class="auth-preview-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span>Salsabila Putri Ananda</span>
+                </div>
+                <span class="auth-preview-time">13.02 WIB</span>
               </div>
-              <span class="preview-time">13.05 WIB</span>
-            </div>
-            <div class="preview-row">
-              <div class="preview-row-user">
-                <span class="preview-check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
-                </span>
-                <span>Nadia Aulia Rahma</span>
+              <div class="auth-preview-row">
+                <div class="auth-preview-user">
+                  <span class="auth-preview-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span>Muhammad Rizky Fadillah</span>
+                </div>
+                <span class="auth-preview-time">13.05 WIB</span>
               </div>
-              <span class="preview-time">13.08 WIB</span>
+              <div class="auth-preview-row">
+                <div class="auth-preview-user">
+                  <span class="auth-preview-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span>Nadia Aulia Rahma</span>
+                </div>
+                <span class="auth-preview-time">13.08 WIB</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="signin-points">
-        <div class="signin-point">
-          <strong>Jadwal terpusat</strong>
-          <span>Semua agenda tampil rapi.</span>
+        <div class="auth-stats">
+          <div class="auth-stat">
+            <strong>Jadwal terpusat</strong>
+            <span>Agenda rapi &amp; terfilter.</span>
+          </div>
+          <div class="auth-stat">
+            <strong>Validasi waktu</strong>
+            <span>Anti absensi ganda.</span>
+          </div>
+          <div class="auth-stat">
+            <strong>Laporan siap cetak</strong>
+            <span>Ekspor CSV &amp; PDF.</span>
+          </div>
         </div>
-        <div class="signin-point">
-          <strong>Validasi otomatis</strong>
-          <span>Anti absensi ganda &amp; luar jam.</span>
-        </div>
-        <div class="signin-point">
-          <strong>Rekap instan</strong>
-          <span>Siap unduh ke format CSV.</span>
-        </div>
-      </div>
-    </aside>
+      </aside>
+    </div>
   </main>
 
   <script src="js/data/dummy.js"></script>

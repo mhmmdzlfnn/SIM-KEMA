@@ -11,6 +11,20 @@
     })
     .catch(() => {});
 
+  const themeBtn = document.getElementById('btn-theme');
+  if (themeBtn) {
+    const syncTheme = () => {
+      const dark = NS.ui.getTheme() === 'dark';
+      NS.ui.clear(themeBtn).append(NS.ui.icon(dark ? 'sun' : 'moon'));
+      themeBtn.title = dark ? 'Mode terang' : 'Mode gelap';
+    };
+    syncTheme();
+    themeBtn.addEventListener('click', () => {
+      NS.ui.setTheme(NS.ui.getTheme() === 'dark' ? 'light' : 'dark');
+      syncTheme();
+    });
+  }
+
   function renderEyeIcon(visible) {
     NS.ui.clear(togglePw).append(NS.ui.icon(visible ? 'eyeOff' : 'eye'));
     togglePw.setAttribute('aria-pressed', visible ? 'true' : 'false');
