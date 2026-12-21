@@ -1,5 +1,5 @@
 (function () {
-  const NS = window.SimKema;
+  const NS = window.Siora;
   const form = document.getElementById('login-form');
   const err = document.getElementById('login-error');
   const btn = form.querySelector('button[type=submit]');

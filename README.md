@@ -1,4 +1,4 @@
-# SIM-KEMA
+# Siora
 
 Sistem Informasi Manajemen Kehadiran dan Kegiatan Organisasi Mahasiswa (Telkom University Jakarta).
 
@@ -6,7 +6,7 @@ Proyek ini berisi frontend statis (HTML, CSS, dan JavaScript tanpa build step) y
 
 ## Demo Online
 
-Pratinjau langsung tersedia di: https://mhmmdzlfnn.github.io/SIM-KEMA/
+Pratinjau langsung tersedia di: https://mhmmdzlfnn.github.io/siora/
 
 ## Cara Menjalankan
 
@@ -28,7 +28,7 @@ npm test
 
 | Peran | Username / Email | Kata Sandi |
 | --- | --- | --- |
-| Pengurus (Admin) | `admin` atau `admin@simkema.local` | `admin123` |
+| Pengurus (Admin) | `admin` atau `admin@siora.local` | `admin123` |
 | Anggota | `rafi` | `anggota123` |
 
 Data jadwal contoh dibuat otomatis mengikuti tanggal hari ini agar selalu tersedia kegiatan yang sedang berlangsung. Gunakan tombol **Reset data** pada halaman login atau sidebar untuk mengembalikan data awal.
@@ -53,7 +53,7 @@ Data jadwal contoh dibuat otomatis mengikuti tanggal hari ini agar selalu tersed
 │   └── layout.css              # Kerangka halaman & responsif mobile
 ├── js/
 │   ├── data/dummy.js           # Data contoh lokal (hapus saat pakai backend)
-│   ├── services/api.js         # Lapisan API (SimKema.api)
+│   ├── services/api.js         # Lapisan API (Siora.api)
 │   ├── utils/
 │   │   ├── dom.js              # Helper DOM, ikon SVG, format tanggal, modal, toast
 │   │   ├── session.js          # Guard peran & logout
@@ -69,5 +69,5 @@ Data jadwal contoh dibuat otomatis mengikuti tanggal hari ini agar selalu tersed
 ## Integrasi Backend
 
 1. Ikuti spesifikasi endpoint dan format respons pada `docs/api-contract.md`.
-2. Ganti implementasi di `js/services/api.js` menggunakan `fetch` ke endpoint `/api/...` dengan mempertahankan nama metode di `SimKema.api` dan `SimKema.ApiError`.
+2. Ganti implementasi di `js/services/api.js` menggunakan `fetch` ke endpoint `/api/...` dengan mempertahankan nama metode di `Siora.api` dan `Siora.ApiError`.
 3. Hapus `js/data/dummy.js`, tag `<script>` terkait pada file HTML, serta kotak akun demo di `index.html`.

@@ -1,5 +1,5 @@
 (function () {
-  const NS = (window.SimKema = window.SimKema || {});
+  const NS = (window.Siora = window.Siora || {});
   const HOME = {
     admin: 'admin-dashboard.html',
     anggota: 'anggota-kegiatan.html',

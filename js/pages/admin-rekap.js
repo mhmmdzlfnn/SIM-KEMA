@@ -1,5 +1,5 @@
 (async function () {
-  const NS = window.SimKema;
+  const NS = window.Siora;
   const { h, icon, avatar, clear } = NS.ui;
   const user = await NS.session.guard('admin');
   NS.shell.mount({ user, active: 'rekap' });
@@ -121,7 +121,7 @@
       const printHeader = h(
         'div',
         { class: 'print-header' },
-        h('div', { class: 'print-org' }, 'SIM-KEMA · Organisasi Mahasiswa Telkom University Jakarta'),
+        h('div', { class: 'print-org' }, 'Siora · Organisasi Mahasiswa Telkom University Jakarta'),
         h('div', { class: 'print-title' }, `Laporan Rekapitulasi Kehadiran: ${current.nama_kegiatan}`),
         h('div', { class: 'print-meta' }, `Jadwal: ${NS.ui.formatTanggalPanjang(current.tanggal)}, ${NS.ui.periode(current)} WIB · Dicetak: ${printedAt}`)
       );

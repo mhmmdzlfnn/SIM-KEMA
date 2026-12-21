@@ -1,6 +1,6 @@
-# Kontrak API SIM-KEMA
+# Kontrak API Siora
 
-Dokumen untuk tim backend. Frontend memanggil lapisan `SimKema.api` (`js/services/api.js`). Saat ini isinya tiruan di `localStorage`; saat backend siap, isinya diganti `fetch` ke endpoint di bawah. **Nama metode, bentuk JSON, dan kode kesalahan harus sama.** Logika tiruan yang sudah diuji ada di `tests/api.test.js` dan bisa dipakai sebagai acuan perilaku.
+Dokumen untuk tim backend. Frontend memanggil lapisan `Siora.api` (`js/services/api.js`). Saat ini isinya tiruan di `localStorage`; saat backend siap, isinya diganti `fetch` ke endpoint di bawah. **Nama metode, bentuk JSON, dan kode kesalahan harus sama.** Logika tiruan yang sudah diuji ada di `tests/api.test.js` dan bisa dipakai sebagai acuan perilaku.
 
 Stack backend bebas (Node, PHP, dll.). Database mengikuti ERD: `user`, `kegiatan`, `kehadiran`.
 
@@ -28,7 +28,7 @@ Stack backend bebas (Node, PHP, dll.). Database mengikuti ERD: `user`, `kegiatan
 | `sudah_absen` | 409 | Sudah absen pada kegiatan itu |
 | `admin_tidak_bisa_dihapus` | 409 | Menghapus akun admin |
 
-## Endpoint (metode `SimKema.api` → HTTP)
+## Endpoint (metode `Siora.api` → HTTP)
 
 | Metode frontend | HTTP | Peran | Isi |
 |---|---|---|---|
@@ -81,4 +81,4 @@ Stack backend bebas (Node, PHP, dll.). Database mengikuti ERD: `user`, `kegiatan
 
 ## Cara menyambungkan
 
-Lihat `README.md` bagian "Serah-terima backend": ganti `assets/js/api.js` dengan implementasi `fetch` yang memetakan badan galat JSON menjadi `new ApiError(status, code, message, fields)` dan mengekspos metode yang sama di `SimKema.api`.
+Lihat `README.md` bagian "Serah-terima backend": ganti `assets/js/api.js` dengan implementasi `fetch` yang memetakan badan galat JSON menjadi `new ApiError(status, code, message, fields)` dan mengekspos metode yang sama di `Siora.api`.

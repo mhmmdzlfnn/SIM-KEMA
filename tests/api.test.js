@@ -12,7 +12,7 @@ function setup(t0 = new Date(2026, 10, 14, 9, 0, 0), storage = mem()) {
   return { api, clock, storage };
 }
 const rejects = (p, code) => assert.rejects(p, (e) => e.code === code, `harus ditolak dengan ${code}`);
-const admin = (api) => api.login('admin@simkema.local', 'admin123');
+const admin = (api) => api.login('admin@siora.local', 'admin123');
 const anggotaInput = (n, extra = {}) => ({ nama_lengkap: `Anggota ${n}`, nim: `21${String(n).padStart(5, '0')}`, username: `user${n}`, email: `a${n}@kampus.id`, password: 'rahasia1', ...extra });
 const kegInput = (extra = {}) => ({ nama_kegiatan: 'Rapat Rutin', deskripsi: 'Rapat', tanggal: '2026-11-14', waktu_mulai: '08:00', waktu_selesai: '10:00', ...extra });
 
@@ -20,7 +20,7 @@ test('login lewat username dan lewat email, tak peka huruf besar; NIM tidak bisa
   const { api } = setup();
   assert.equal((await api.login('rafi', 'anggota123')).role, 'anggota');
   assert.equal((await api.login('RAFI', 'anggota123')).role, 'anggota');
-  assert.equal((await api.login('ADMIN@SimKema.local', 'admin123')).role, 'admin');
+  assert.equal((await api.login('ADMIN@Siora.local', 'admin123')).role, 'admin');
   assert.equal((await api.login('admin', 'admin123')).role, 'admin');
   await rejects(api.login('2110001', 'anggota123'), 'kredensial_salah');
   assert.equal((await api.me()).role, 'admin');
@@ -334,12 +334,12 @@ test('data demo memuat satu kegiatan berlangsung yang belum diabsen anggota demo
 test('data demo dibuat ulang otomatis bila dibuka di hari berbeda', async () => {
   const t = { v: new Date(2026, 10, 14, 10, 0, 0) };
   const { api, storage } = demoApi(t);
-  await api.login('admin@simkema.local', 'admin123');
+  await api.login('admin@siora.local', 'admin123');
   await api.createAnggota(anggotaInput(1));
   assert.equal((await api.listAnggota({})).total, 12 + 1);
   t.v = new Date(2026, 10, 15, 9, 0, 0);
   const next = createApi({ storage, now: () => t.v, seed: 'demo' });
-  await next.login('admin@simkema.local', 'admin123');
+  await next.login('admin@siora.local', 'admin123');
   assert.equal((await next.listAnggota({})).total, 12, 'data hari lalu diganti data contoh baru');
   assert.equal((await next.dashboard()).berlangsung.length, 1);
 });
@@ -362,12 +362,12 @@ test('data lama tanpa username di storage dibuat ulang otomatis, login tidak err
   const storage = mem();
   const lama = {
     users: [
-      { id_user: 1, nama_lengkap: 'Pengurus', nim: null, email: 'admin@simkema.local', password: 'admin123', role: 'admin' },
+      { id_user: 1, nama_lengkap: 'Pengurus', nim: null, email: 'admin@siora.local', password: 'admin123', role: 'admin' },
       { id_user: 2, nama_lengkap: 'Rafi', nim: '2110001', email: 'rafi@x.id', password: 'anggota123', role: 'anggota' },
     ],
     kegiatan: [], kehadiran: [], seq: { user: 2, kegiatan: 0, kehadiran: 0 }, demo_day: '2026-11-14',
   };
-  storage.setItem('simkema.db', JSON.stringify(lama));
+  storage.setItem('siora.db', JSON.stringify(lama));
   const api = createApi({ storage, now: () => t.v, seed: 'demo' });
   const u = await api.login('rafi', 'anggota123');
   assert.equal(u.username, 'rafi');
@@ -378,9 +378,9 @@ test('login tidak error walau ada akun tanpa username di data', async () => {
   const storage = mem();
   const api0 = createApi({ storage, now: () => t.v, seed: 'minimal' });
   await api0.login('rafi', 'anggota123');
-  const db = JSON.parse(storage.getItem('simkema.db'));
+  const db = JSON.parse(storage.getItem('siora.db'));
   delete db.users[1].username;
-  storage.setItem('simkema.db', JSON.stringify(db));
+  storage.setItem('siora.db', JSON.stringify(db));
   const api = createApi({ storage, now: () => t.v, seed: 'minimal' });
   await assert.rejects(api.login('rafi', 'anggota123'), (e) => e.code === 'kredensial_salah', 'ditolak dengan galat biasa, bukan TypeError');
 });

@@ -1,5 +1,5 @@
 (function () {
-  const NS = (window.SimKema = window.SimKema || {});
+  const NS = (window.Siora = window.Siora || {});
 
   const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   const BULAN_PANJANG = [
@@ -475,7 +475,7 @@
     );
   }
 
-  const THEME_KEY = 'simkema.theme';
+  const THEME_KEY = 'siora.theme';
   function getTheme() {
     try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
   }

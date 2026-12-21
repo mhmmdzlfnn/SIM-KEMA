@@ -1,5 +1,5 @@
 (function () {
-  const NS = (window.SimKema = window.SimKema || {});
+  const NS = (window.Siora = window.Siora || {});
 
   const NAV = {
     admin: [
@@ -16,7 +16,7 @@
   };
 
   const ROLE_LABEL = { admin: 'Pengurus', anggota: 'Anggota' };
-  const COLLAPSE_KEY = 'simkema.sidebar';
+  const COLLAPSE_KEY = 'siora.sidebar';
 
   function mount(o) {
     const { h, icon, avatar, clear } = NS.ui;
@@ -81,8 +81,8 @@
       h(
         'div',
         { class: 'brand' },
-        h('div', { class: 'brand-mark', 'aria-hidden': 'true' }, 'SK'),
-        h('div', { class: 'brand-text' }, h('div', { class: 'brand-name' }, 'SIM-KEMA'), h('div', { class: 'brand-sub' }, 'Telkom Univ. Jakarta'))
+        h('div', { class: 'brand-mark', 'aria-hidden': 'true' }, 'SR'),
+        h('div', { class: 'brand-text' }, h('div', { class: 'brand-name' }, 'Siora'), h('div', { class: 'brand-sub' }, 'Telkom Univ. Jakarta'))
       ),
       h('div', { class: 'nav-section' }, 'Menu Utama'),
       h(

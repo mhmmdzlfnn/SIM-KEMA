@@ -1,5 +1,5 @@
 (async function () {
-  const NS = window.SimKema;
+  const NS = window.Siora;
   const { h, icon, clear } = NS.ui;
   const user = await NS.session.guard('admin');
   NS.shell.mount({ user, active: 'dashboard' });

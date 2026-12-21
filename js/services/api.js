@@ -1,5 +1,5 @@
 /*
- * Service API SIM-KEMA (SimKema.api).
+ * Service API Siora (Siora.api).
  * Saat ini menggunakan localStorage sebagai penyimpanan lokal.
  * Saat backend siap, ganti implementasi fungsi di bawah ke fetch() sesuai docs/api-contract.md.
  */
@@ -7,24 +7,24 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(require('../data/dummy.js'));
   } else {
-    root.SimKema = root.SimKema || {};
-    const lib = factory(root.SimKema.mockData);
-    root.SimKema.ApiError = lib.ApiError;
-    root.SimKema.createApi = lib.createApi;
+    root.Siora = root.Siora || {};
+    const lib = factory(root.Siora.mockData);
+    root.Siora.ApiError = lib.ApiError;
+    root.Siora.createApi = lib.createApi;
     let storage;
     try {
       storage = root.localStorage;
-      storage.setItem('simkema.probe', '1');
-      storage.removeItem('simkema.probe');
+      storage.setItem('siora.probe', '1');
+      storage.removeItem('siora.probe');
     } catch (e) {
       const m = new Map();
       storage = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
     }
-    root.SimKema.api = lib.createApi({ storage: storage });
+    root.Siora.api = lib.createApi({ storage: storage });
   }
 })(typeof self !== 'undefined' ? self : this, function (mockData) {
-  const DB_KEY = 'simkema.db';
-  const SESSION_KEY = 'simkema.session';
+  const DB_KEY = 'siora.db';
+  const SESSION_KEY = 'siora.session';
   const DB_VERSION = 3;
   const PER_PAGE = 20;
   const USERNAME_RE = /^[a-z0-9._-]{3,30}$/;

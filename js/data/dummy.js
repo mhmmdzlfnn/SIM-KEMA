@@ -2,8 +2,8 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else {
-    root.SimKema = root.SimKema || {};
-    root.SimKema.mockData = factory();
+    root.Siora = root.Siora || {};
+    root.Siora.mockData = factory();
   }
 })(typeof self !== 'undefined' ? self : this, function () {
   const pad = (n) => String(n).padStart(2, '0');
@@ -22,7 +22,7 @@
     const minimal = !!(opts && opts.minimal);
     const created = stamp(now);
     const users = [
-      { id_user: 1, nama_lengkap: 'Pengurus SIM-KEMA', nim: null, username: 'admin', email: 'admin@simkema.local', password: 'admin123', role: 'admin', created_at: created, updated_at: created },
+      { id_user: 1, nama_lengkap: 'Pengurus Siora', nim: null, username: 'admin', email: 'admin@siora.local', password: 'admin123', role: 'admin', created_at: created, updated_at: created },
       { id_user: 2, nama_lengkap: 'Rafi Pratama', nim: '2110001', username: 'rafi', email: 'rafi.pratama@student.telkomuniversity.ac.id', password: 'anggota123', role: 'anggota', created_at: created, updated_at: created },
     ];
     const db = { users, kegiatan: [], kehadiran: [], seq: { user: 2, kegiatan: 0, kehadiran: 0 }, demo_day: dateStr(now) };
