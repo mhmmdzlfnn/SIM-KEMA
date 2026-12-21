@@ -6,7 +6,7 @@ Proyek ini berisi frontend statis (HTML, CSS, dan JavaScript tanpa build step) y
 
 ## Demo Online
 
-Pratinjau langsung tersedia di: https://mhmmdzlfnn.github.io/siora/
+Pratinjau langsung tersedia di: https://mhmmdzlfnn.github.io/SIM-KEMA/
 
 ## Cara Menjalankan
 
